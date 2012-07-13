@@ -2,6 +2,7 @@
      var created = ObjectFactory.Create<ICustomer>();
 
 ###### Customer instance
+     // This is obvious
      var created = new Customer();
-     // ObjectFactory.Create can be used with both classes and interfaces
-     // var created = ObjectFactory.Create<Customer>();
+     // However ObjectFactory.Create can be used with classes as well
+     var created = ObjectFactory.Create<Customer>();
