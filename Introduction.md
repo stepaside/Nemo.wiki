@@ -8,4 +8,4 @@
  7. And fast serialization (binary, xml and json)
  8. And transaction support
  9. And rich configuration options
- 10. Targeting .Net 2.0 and higher
+ 10. Targeting .Net 4.0 and higher
