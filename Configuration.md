@@ -1,4 +1,5 @@
-Configuration must be invoked on application start-up. In case it is not, it will assume default configuration values which cannot be modified during run-time.
+Configuration must initialized on application start-up. In case it is not, default configuration values will be assumed. Configuration values cannot be modified during run-time.
+     
      ObjectFactory.Configure()
           // default L2 cache lifetime
           .SetCacheLifeTime(3600)
