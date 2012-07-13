@@ -45,13 +45,13 @@ ObjectFactory.Configure()
 
      // this is quite self-explanatory
      .ToggleLogging(false)
+
+     // specifies whether to enable cache collision detection;
+     // collision detection works only if two (or more) DTO's of different types produce the same hash code
+     .ToggleCacheCollisionDetection(false)
+
+     // specifies whether to enable distributed lock verification;
+     // distributed lock verification maybe necessary only in a web-farm environment;
+     // it is unnecessary in any single server environment
+     .ToggleDistributedLockVerification(false);
 ```
-
-          // specifies whether to enable cache collision detection;
-          // collision detection works only if two (or more) DTO's of different types produce the same hash code
-          .ToggleCacheCollisionDetection(false)
-
-          // specifies whether to enable distributed lock verification;
-          // distributed lock verification maybe necessary only in a web-farm environment;
-          // it is unnecessary in any single server environment
-          .ToggleDistributedLockVerification(false);
