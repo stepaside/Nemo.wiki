@@ -2,7 +2,7 @@
  1. Simple
  2. Fast 
  3. DB agnostic 
- 4. DTO mapping library
+ 4. [DTO](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects) mapping library
  5. Where DTO's can be defined as classes or interfaces
  6. With L1 and L2 cache support
  7. And fast serialization (binary, xml and json)
