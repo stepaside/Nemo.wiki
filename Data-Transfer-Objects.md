@@ -1,4 +1,4 @@
-All data transfer objects must implement _IBusinessObject_ marker interface.
+All data transfer objects must implement `IBusinessObject` marker interface.
 
 ###### As interface
      public interface ICustomer : IBusinessObject
