@@ -7,5 +7,5 @@
  6. With L1 and L2 cache support
  7. And fast serialization (binary, xml and json)
  8. And transaction support
- 9. And rich [configuration](https://github.com/stepaside/Nemo/wiki/Configuration)options
+ 9. And rich [configuration](https://github.com/stepaside/Nemo/wiki/Configuration) options
  10. Targeting .Net 4.0 and higher
