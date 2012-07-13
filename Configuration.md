@@ -1,5 +1,6 @@
 Configuration must initialized on application start-up. In case it is not, default configuration values will be assumed. Configuration values cannot be modified during run-time.
-<!-- language: lang-cpp --> 
+<!-- language: lang-cs --> 
+
      ObjectFactory.Configure()
           // default L2 cache lifetime
           .SetCacheLifeTime(3600)
