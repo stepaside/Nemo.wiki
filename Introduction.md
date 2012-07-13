@@ -1,3 +1,3 @@
-# Nemo is someting #
+Nemo
 * is
 * is NOT
