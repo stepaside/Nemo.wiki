@@ -17,7 +17,7 @@ ObjectFactory.Configure()
      // FetchMode.Eager - use DataTable (or DataSet) to retrieve ADO.NET results
      .SetDefaultFetchMode(FetchMode.Lazy)
 
-     // specify default materialization mode used by retrieve implementation
+     // specifies default materialization mode used by retrieve implementation
      // MaterializationMode.Partial - is a version tolerant materialization lenient towards DTO modifications
      // Materialization.Exact - is a strict, not version tolerant materialization
      .SetDefaultMaterializationMode(MaterializationMode.Partial)
