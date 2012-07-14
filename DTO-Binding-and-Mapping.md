@@ -33,7 +33,7 @@ var mapped_legacy = ObjectFactory.Map<PersonLegacy, IPerson>(person_legacy);
 
 ###### Binding to anonymous object
 ```c#
-public interface IPersonReadonly : IBusinessObject
+public interface IPersonReadOnly : IBusinessObject
 {
      [MapProperty("person_id")]
      int Id { get; }
