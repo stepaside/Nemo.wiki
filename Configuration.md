@@ -4,14 +4,14 @@ ObjectFactory.Configure()
      // default L2 cache lifetime in seconds
      .SetCacheLifeTime(3600)
           
-     // specify default changed tracking mode used by unit-of-work implementation
+     // specifies default change tracking mode used by unit-of-work implementation
      // ChangeTrackingMode.Automatic - detect changes automatically and produce merge script
      // ChangeTrackingMode.Manual - developer is responsible for committing his/her own changes
      // ChangeTrackingMode.Debug - same as Automatic except the merge script is not applied 
      //                            to the underlying storage, but sent to the output window
      .SetDefaultChangeTrackingMode(ChangeTrackingMode.Debug) 
           
-     // specify default fetch mode used by retrieve implementation
+     // specifies default fetch mode used by retrieve implementation
      // FetchMode.Lazy - use DataReader to retrieve ADO.NET results
      // FetchMode.Eager - use DataTable (or DataSet) to retrieve ADO.NET results
      .SetDefaultFetchMode(FetchMode.Lazy)
