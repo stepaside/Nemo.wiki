@@ -1,7 +1,7 @@
 Configuration must initialized on application start-up. In case it is not, default configuration values will be assumed. Configuration values cannot be modified during run-time.
 ```c#
 ObjectFactory.Configure()
-     // default L2 cache lifetime
+     // default L2 cache lifetime in seconds
      .SetCacheLifeTime(3600)
           
      // specify default changed tracking mode used by unit-of-work implementation
