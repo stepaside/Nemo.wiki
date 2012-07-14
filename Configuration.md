@@ -32,9 +32,9 @@ ObjectFactory.Configure()
      .SetDefaultOperationNamingConvention(OperationNamingConvention.PrefixTypeName_Operation)
           
      // specifies standard stored procedure prefix;
-     // given the naming convention from above, suppose a developer calls ObjectFactory.Retrieve for ICustomer
-     // passing operation "RetrieveByCountry"; 
-     // in this case it will execute spDTO_Customer_RetrieveByCountry stored procedure
+     // suppose a developer calls ObjectFactory.Retrieve for ICustomer 
+     // with operation value "RetrieveByCountry"; given the naming convention from above,  
+     // Retrieve will execute spDTO_Customer_RetrieveByCountry stored procedure
      .SetOperationPrefix("spDTO_")
 
      // specifies default hash algorithm used to compute a hash code for a DTO
