@@ -37,7 +37,8 @@ ObjectFactory.Configure()
      // Retrieve will execute spDTO_Customer_RetrieveByCountry stored procedure
      .SetOperationPrefix("spDTO_")
 
-     // specifies default hash algorithm used to compute a hash code for a DTO
+     // specifies default hash algorithm used to compute a hash code for a DTO;
+     // hash code is used primarily for object caching as well as for DTO equality comparer implementation
      .SetDefaultHashAlgorithm(HashAlgorithmName.Jenkins)
 
      // specifies whether to enable distributed locking for distributed cache implementation;
