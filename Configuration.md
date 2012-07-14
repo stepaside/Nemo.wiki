@@ -45,7 +45,7 @@ ObjectFactory.Configure()
      // distributed locking in this context helps to alleviate thundering herd effect
      .ToggleDistributedLocking(false)
 
-     // this is quite self-explanatory
+     // this is self-explanatory
      .ToggleLogging(false)
 
      // specifies whether to enable cache collision detection;
