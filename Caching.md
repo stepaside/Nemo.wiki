@@ -8,12 +8,12 @@ L2 is a shared cache; the implementation is provided by the external cache provi
 <table>
 <thead>
 <tr>
-<td>Feature</td>
+<td>Cache Type</td>
 <th>Memcached</th>
 <th>Couchbase</th>
 <th>Redis</th>
-<th>Local cache</th>
-<th>Replicated local cache</th>
+<th>Local Cache</th>
+<th>Replicated Local Cache</th>
 <th>Disk</th>
 </tr>
 <tr>
