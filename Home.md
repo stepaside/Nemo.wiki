@@ -7,7 +7,7 @@
   * [interfaces](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects#wiki-interface)
   * [classes](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects#wiki-class)
  6. With
-  * L1 and L2 cache support
+  * L1 and L2 [cache support](https://github.com/stepaside/Nemo/wiki/Caching)
   * fast serialization (binary, xml and json)
   * transaction support
   * rich [configuration](https://github.com/stepaside/Nemo/wiki/Configuration) options
