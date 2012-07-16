@@ -4,12 +4,55 @@ The content lives in the memory of the executing thread; however some setup is r
 Although L1 cache type can be configured globally, it can also be enabled/disabled for a specific region of code using `CacheScope` class.
 
 L2 is a shared cache; the implementation is provided by the external cache provider. The content can be controlled through various mechanisms: expiration policies, cache dependencies and cache API's. L2 cache comes in various flavors:
-* Memcached (out of process, distributed, fault tolerant)
-* Couchbase (out of process, distributed, persistent, fault tolerant)
-* Redis (out of process, distributed, persistent, fault tolerant)
-* Local cache (in-process, non-distributed, non-persistent)
-* Replicated local cache (in-process, distributed, non-persistent)
-* Disk (out of process, non-distributed, persistent)
+
+<table>
+<thead>
+<tr>
+<td>Feature</td>
+<th>Memcached</th>
+<th>Couchbase</th>
+<th>Redis</th>
+<th>Local cache</th>
+<th>Replicated local cache</th>
+<th>Disk</th>
+</tr>
+<tr>
+<td>Out Of Process</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Distributed</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Fault Tolerant</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Persistent</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+</table>
 
 A developer can enforce L2 cache by means of declaring Cache attribute on a DTO as well as by utilizing `CacheScope` class.
 
