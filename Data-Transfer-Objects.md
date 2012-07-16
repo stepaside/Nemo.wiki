@@ -1,6 +1,6 @@
 All data transfer objects must implement `IBusinessObject` marker interface.
 
-###### As interface
+###### [As interface](#interface)
 ```c#
 public interface ICustomer : IBusinessObject
 {
@@ -11,7 +11,7 @@ public interface ICustomer : IBusinessObject
 }
 ```
 
-###### As class 
+###### [As class](#class)
 ```c#
 public class Customer : IBusinessObject
 {
