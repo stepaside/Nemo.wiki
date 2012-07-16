@@ -17,7 +17,7 @@ L2 is a shared cache; the implementation is provided by the external cache provi
 <th>Disk</th>
 </tr>
 <tr align="center">
-<td align="left">**Out Of Process**</td>
+<td align="left"><b>Out Of Process</b></td>
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
