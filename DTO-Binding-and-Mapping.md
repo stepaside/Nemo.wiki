@@ -1,5 +1,5 @@
 ###### Bind vs. Map
- * Bind generates dynamic proxy adapter which wraps an original instance thus forcing the same access on wrapping matched properties
+ * Bind generates a dynamic proxy adapter which wraps an original instance thus forcing the same access on matched properties
  * Map creates an instance an then generates a dynamic method to facilitate copying of data for matched properties
 
 ###### Binding to legacy object
