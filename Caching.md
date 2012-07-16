@@ -16,8 +16,8 @@ L2 is a shared cache; the implementation is provided by the external cache provi
 <th>Replicated local cache</th>
 <th>Disk</th>
 </tr>
-<tr align="center">
-<td align="left"><b>Out Of Process</b></td>
+<tr>
+<td><b>Out Of Process</b></td>
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
@@ -25,8 +25,8 @@ L2 is a shared cache; the implementation is provided by the external cache provi
 <td>No</td>
 <td>Yes</td>
 </tr>
-<tr align="center">
-<td align="left">**Distributed**</td>
+<tr>
+<td>Distributed</td>
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
@@ -34,8 +34,8 @@ L2 is a shared cache; the implementation is provided by the external cache provi
 <td>Yes</td>
 <td>No</td>
 </tr>
-<tr align="center">
-<td align="left">**Fault Tolerant**</td>
+<tr>
+<td>Fault Tolerant</td>
 <td>No</td>
 <td>Yes</td>
 <td>Yes</td>
@@ -43,8 +43,8 @@ L2 is a shared cache; the implementation is provided by the external cache provi
 <td>No</td>
 <td>No</td>
 </tr>
-<tr align="center">
-<td align="left">**Persistent**</td>
+<tr>
+<td>Persistent</td>
 <td>No</td>
 <td>Yes</td>
 <td>Yes</td>
