@@ -56,4 +56,10 @@ L2 is a shared cache; the implementation is provided by the external cache provi
 
 A developer can enforce L2 cache by means of declaring Cache attribute on a DTO as well as by utilizing `CacheScope` class.
 
+```c#
+using (new CacheScope(buffered: buffered, cacheType: CacheType.Memcached))
+{
+    // Your code here
+}
+```
 
