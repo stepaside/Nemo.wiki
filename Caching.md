@@ -86,6 +86,6 @@ using (new CacheScope(cacheType: CacheType.Memcached))
     // For the following execution ICustomer instance will be cached using Memcached cache provider
     ObjectFactory.Retrieve<ICustomer>(parameters: new ParamList { CustomerID => "ALFKI" });
 }
-// Upon exiting cache scope, all cache item that were created during cache scope lifetime will be automatically cleaned up
+// Upon exiting cache scope, all cache items that were created during cache scope lifetime will be automatically cleaned up
 ```
 
