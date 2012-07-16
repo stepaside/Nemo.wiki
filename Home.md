@@ -8,7 +8,8 @@
   * [Classes](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects#wiki-class)
  6. With
   * L1 and L2 [cache support](https://github.com/stepaside/Nemo/wiki/Caching)
-  * Fast serialization (binary, xml and json)
+  * Fast serialization (binary, XML and JSON)
   * Transaction support
   * Rich [configuration](https://github.com/stepaside/Nemo/wiki/Configuration) options
+  * Declarative validation
  7. Targeting .Net 4.0 and higher
