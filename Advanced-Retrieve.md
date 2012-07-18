@@ -100,3 +100,15 @@ public class CustomerOrderMapper
     }
 }
 ```
+
+Now we can use the mapper when we call ObjectFactory.Retrieve method.
+
+```c#
+// Retrieve customers with orders as a single row mapping
+var retrieve_customer_with_orders = ObjectFactory.Retrieve<ICustomer, IOrder>(
+                                     sql: @"select c.CustomerID, c.CompanyName, o.OrderID, o.ShipPostalCode 
+                                            from Customers c left join Orders o on o.CustomerID = c.CustomerID 
+                                            where c.CustomerID = @CustomerID",
+                                     parameters: new ParamList { CustomerId => "ALFKI" },
+                                     map: new CustomerOrderMapper().Map);
+```
