@@ -29,4 +29,4 @@ var retrieve_customer_sql = ObjectFactory.Retrieve<ICustomer>(
                                                parameters: new ParamList { CustomerID => "ALFKI" });
 ```
 
-Click [here](https://github.com/stepaside/Nemo/wiki/Advanced-Retrieve) for advanced retrieve features.
+**Click [here](https://github.com/stepaside/Nemo/wiki/Advanced-Retrieve) for advanced retrieve features.**
