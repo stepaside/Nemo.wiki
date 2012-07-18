@@ -2,7 +2,7 @@ Nemo provides an ability to guard each instance against modifications thus facil
 
 ```c#
 // Retreive an ICustomer instance
-var customer = ObjectFactory.Retrieve<ICustomer>(parameters: new ParamList { CustomerID => "ALFKI" }).FirstOrDefault();
+var customer = ObjectFactory.Retrieve<ICustomer>(parameters: new ParamList { CustomerID => "ALFKI" }).First();
 // Create a read-only ICustomer instance
 var customer_read_only = customer.AsReadOnly();
 customer_read_only.CompanyName = "New Company"; // This will throw NotSupportedException
