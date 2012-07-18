@@ -1,4 +1,4 @@
-###### Mapping to multiple types
+#### Mapping to multiple types
 
 Besides mapping to a single result query, it is possible to map to multi-result query. However, this can be done eagerly or lazily by specifying an appropriate FetchMode value.
 
