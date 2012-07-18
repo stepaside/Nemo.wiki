@@ -27,3 +27,4 @@ Using `ObjectFactory` a developer can
  * [Map](https://github.com/stepaside/Nemo/wiki/DTO-Binding-and-Mapping) DTO from any other (e.g., legacy) object
  * [Bind](https://github.com/stepaside/Nemo/wiki/DTO-Binding-and-Mapping) a DTO defined as interface to a any (e.g., legacy) object
  * [Retrieve](https://github.com/stepaside/Nemo/wiki/Simple-Retrieve) a DTO (or a list of DTO's) from an underlying storage
+ * Perform CUD operations
