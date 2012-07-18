@@ -10,7 +10,7 @@
   * L1 and L2 [cache support](https://github.com/stepaside/Nemo/wiki/Caching)
   * Fast serialization (binary, XML and JSON)
   * Immutable [read-only DTO's](https://github.com/stepaside/Nemo/wiki/Read-Only-DTO)
-  * Transactional support
+  * [Transactional](https://github.com/stepaside/Nemo/wiki/Unit-Of-Work) support
   * Rich [configuration](https://github.com/stepaside/Nemo/wiki/Configuration) options
   * Declarative validation
   * Flexible column to property as well as property to property mapping options
