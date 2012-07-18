@@ -1,4 +1,7 @@
+###### Mapping to multiple types
+
 Besides mapping to a single result query, it is possible to map to multi-result query. However, this can be done eagerly or lazily by specifying an appropriate FetchMode value.
+
  * FetchMode.Eager - forces to load all the data from the data source; 
    this option is the most appropriate for producing an object graph
 
