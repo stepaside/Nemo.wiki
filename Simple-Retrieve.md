@@ -28,3 +28,5 @@ var retrieve_customer_sql = ObjectFactory.Retrieve<ICustomer>(
                                                sql: "select * from Customers where CustomerID = @CustomerID", 
                                                parameters: new ParamList { CustomerID => "ALFKI" });
 ```
+
+Click [here](https://github.com/stepaside/Nemo/wiki/Advanced-Retrieve) for advanced retrieve features.
