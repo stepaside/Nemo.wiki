@@ -50,3 +50,16 @@ Besides mapping to a single result query, it is possible to map to multi-result 
 
 ### Mapping single row to multiple types
 
+Sometimes a query with joins returns a result-set where a single row may contain data for more than one DTO. Thus a single result-set may contain whole object graph. These scenarios can be handled by providing a mapping delegate to ObjectFactory.Retrieve method. A mapping delegate is responsible for assembling related objects in the object graph. It is important to remember that the first type parameter in ObjectFactory.Retrieve is also a root DTO type.
+
+```c#
+// Retrieve orders with customer as a single row mapping
+var retrieve_orders_with_customer = ObjectFactory.Retrieve<IOrder, ICustomer>(
+                                     sql: @"select c.CustomerID, c.CompanyName, o.OrderID, o.ShipPostalCode 
+                                            from Customers c left join Orders o on o.CustomerID = c.CustomerID 
+                                            where c.CustomerID = @CustomerID",
+                                     parameters: new ParamList { CustomerId => "ALFKI" },
+                                     map: (o, c) => { o.Customer = c; return o; });
+```
+
+It is alos possible to use ICustomer as root DTO type; however mapping becomes more complicated. If a mapping delegate returns null Nemo does not return the instance produced by the delegate. This fact can be used to construct a more sophisticated mapping delegate to "normalize" the join result-set.
