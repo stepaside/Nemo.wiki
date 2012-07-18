@@ -21,3 +21,9 @@ public class Customer : IBusinessObject
      public IList<IOrder> Orders { get; set; }
 }   
 ```
+
+Using `ObjectFactory` a developer can 
+ * [Instantiate](https://github.com/stepaside/Nemo/wiki/DTO-Instantiation) a DTO
+ * [Map](https://github.com/stepaside/Nemo/wiki/DTO-Binding-and-Mapping) DTO from any other (e.g., legacy) object
+ * [Bind](https://github.com/stepaside/Nemo/wiki/DTO-Binding-and-Mapping) a DTO defined as interface to a any (e.g., legacy) object
+ * [Retrieve](https://github.com/stepaside/Nemo/wiki/Simple-Retrieve) a DTO (or a list of DTO's) from an underlying storage
