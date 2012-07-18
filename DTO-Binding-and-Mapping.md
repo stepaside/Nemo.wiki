@@ -1,8 +1,9 @@
-###### Bind vs. Map
+##### Bind vs. Map
+ * Bind works only with interfaces 
  * Bind generates a dynamic proxy adapter which wraps an original instance thus forcing the same access on matched properties
  * Map creates an instance an then generates a dynamic method to facilitate copying of data for matched properties
 
-###### Binding to legacy object
+##### Binding to legacy object
 ```c#
 public interface IPerson : IBusinessObject
 {
@@ -31,7 +32,7 @@ var bound_legacy = ObjectFactory.Bind<PersonLegacy, IPerson>(person_legacy);
 var mapped_legacy = ObjectFactory.Map<PersonLegacy, IPerson>(person_legacy);
 ```
 
-###### Binding to anonymous object
+##### Binding to anonymous object
 ```c#
 public interface IPersonReadOnly : IBusinessObject
 {
