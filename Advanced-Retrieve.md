@@ -62,4 +62,41 @@ var retrieve_orders_with_customer = ObjectFactory.Retrieve<IOrder, ICustomer>(
                                      map: (o, c) => { o.Customer = c; return o; });
 ```
 
-It is alos possible to use ICustomer as root DTO type; however mapping becomes more complicated. If a mapping delegate returns null Nemo does not return the instance produced by the delegate. This fact can be used to construct a more sophisticated mapping delegate to "normalize" the join result-set.
+It is also possible to use ICustomer as root DTO type; however mapping becomes more complicated. If a mapping delegate produces null, Nemo does not propagate to the consumer. This fact can be used to construct a more sophisticated mapping delegate to "normalize" the result-set.
+
+Here is the sample mapper code:
+```c#
+public class CustomerOrderMapper
+{
+    private ICustomer _current;
+    private ObjectEqualityComparer<ICustomer> _comparer = new ObjectEqualityComparer<ICustomer>();
+    
+    public ICustomer Map(ICustomer c, IOrder o)
+    {
+        // Terminating call.  Since we can return null from this function
+        // we need to be ready for Nemo to callback later with null
+        // parameters
+        if (c == null)
+            return _current;
+
+        // Is this the same customer as the current one we're processing
+        // just add this order to the current customer's collection of orders
+        if (_current != null && _comparer.Equals(_current, c))
+        {
+            _current.Orders.Add(o);
+            // Return null to indicate we're not done with this customer yet
+            return null;
+        }
+
+        // Otherwise this is either a different customer  
+        // or this is the first time through 
+        var prev = _current;
+        _current = c;
+        _current.Orders = new List<IOrder>();
+        _current.Orders.Add(o);
+
+        // Return previous customer
+        return prev;
+    }
+}
+```
