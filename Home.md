@@ -14,7 +14,7 @@
   * Rich [configuration](https://github.com/stepaside/Nemo/wiki/Configuration) options
   * Declarative validation
   * Flexible column to property as well as property to property mapping options
-  * Data conversion options (handling enum's, nullable types, DGNull, type coercion)
+  * Data conversion options (handling enumerations, nullable types, DBNull values, type coercion)
   * Key generation options
  7. Targeting .Net 4.0 and higher
  8. Also available as [NuGet package](http://nuget.org/packages/Nemo)
