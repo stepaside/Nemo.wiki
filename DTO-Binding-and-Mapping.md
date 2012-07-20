@@ -29,7 +29,13 @@ var person_legacy = new PersonLegacy
 };
 
 var bound_legacy = ObjectFactory.Bind<PersonLegacy, IPerson>(person_legacy);
+bound_legacy.Name = "John Doe Sr.";
+// This is valid since bound_legacy is a wrapper around person_legacy
+Debug.Assert(bound_legacy.Name == person_legacy.Name); 
 var mapped_legacy = ObjectFactory.Map<PersonLegacy, IPerson>(person_legacy);
+mapped_legacy.Name = "John Doe Jr.";
+// The following will cause an assertion to fail
+Debug.Assert(mapped_legacy.Name == person_legacy.Name);
 ```
 
 ##### Binding and mapping with anonymous object
