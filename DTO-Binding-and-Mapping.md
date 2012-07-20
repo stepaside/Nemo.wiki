@@ -3,7 +3,7 @@
  * Bind generates a dynamic proxy adapter which wraps an original instance thus forcing the same access on matched properties
  * Map creates an instance an then generates a dynamic method to facilitate copying of data for matched properties
 
-##### Binding to legacy object
+##### Binding and mapping with legacy object
 ```c#
 public interface IPerson : IBusinessObject
 {
@@ -32,7 +32,7 @@ var bound_legacy = ObjectFactory.Bind<PersonLegacy, IPerson>(person_legacy);
 var mapped_legacy = ObjectFactory.Map<PersonLegacy, IPerson>(person_legacy);
 ```
 
-##### Binding to anonymous object
+##### Binding and mapping with anonymous object
 ```c#
 public interface IPersonReadOnly : IBusinessObject
 {
@@ -46,4 +46,6 @@ public interface IPersonReadOnly : IBusinessObject
 var person_anonymous = new { person_id = 12345, name = "John Doe" };
 var bound_anonymous = ObjectFactory.Bind<IPersonReadOnly>(person_anonymous);
 var mapped_anonymous = ObjectFactory.Map<IPerson>(person_anonymous);
+// The following sample will cause exception since anonymous type properties are read-only
+var bound_anonymous_error = ObjectFactory.Bind<IPerson>(person_anonymous); // ERROR!
 ```
