@@ -46,6 +46,6 @@ public interface IPersonReadOnly : IBusinessObject
 var person_anonymous = new { person_id = 12345, name = "John Doe" };
 var bound_anonymous = ObjectFactory.Bind<IPersonReadOnly>(person_anonymous);
 var mapped_anonymous = ObjectFactory.Map<IPerson>(person_anonymous);
-// The following sample will cause exception since anonymous type properties are read-only
+// The following line will throw an exception since anonymous type properties are read-only
 var bound_anonymous_error = ObjectFactory.Bind<IPerson>(person_anonymous); // ERROR!
 ```
