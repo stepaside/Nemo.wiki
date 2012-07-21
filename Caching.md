@@ -64,7 +64,7 @@ L2 is a shared cache; the implementation is provided by the external cache provi
 </tr>
 </table>
 
-A developer can enforce L2 cache by means of declaring Cache attribute on a DTO as well as by utilizing `CacheScope` class.
+A developer can configure L2 cache by defining Cache attribute on a DTO as well as by utilizing `CacheScope` class.
 
 ```c#
 // Cache all instances of ICustomer in a local cache
