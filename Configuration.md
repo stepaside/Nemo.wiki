@@ -19,8 +19,8 @@ ObjectFactory.Configure()
      .SetDefaultFetchMode(FetchMode.Lazy)
 
      // specifies default materialization mode used by retrieve implementation
-     // MaterializationMode.Partial - is a version tolerant materialization lenient towards DTO modifications
-     // Materialization.Exact - is a strict, not version tolerant materialization
+     // MaterializationMode.Partial - is a version tolerant materialization using dynamic proxy
+     // Materialization.Exact - is a strict, not version tolerant materialization using dynamic method for mapping
      .SetDefaultMaterializationMode(MaterializationMode.Partial)
 
      // specifies default L1 cache implementation
