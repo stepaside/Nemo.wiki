@@ -1,4 +1,4 @@
-Configuration must initialized on application start-up. In case it is not, default configuration values will be assumed. Configuration values cannot be modified during run-time.
+Configuration must be initialized on application start-up. In case it is not, default configuration values will be assumed. Configuration values cannot be modified during run-time.
 ```c#
 ObjectFactory.Configure()
      // default L2 cache lifetime in seconds
@@ -53,7 +53,7 @@ ObjectFactory.Configure()
      .ToggleCacheCollisionDetection(false)
 
      // specifies whether to enable distributed lock verification;
-     // distributed lock verification maybe necessary only in a web-farm environment;
+     // distributed lock verification may be necessary only in a web-farm environment;
      // it is unnecessary in any single server environment
      .ToggleDistributedLockVerification(false);
 ```
