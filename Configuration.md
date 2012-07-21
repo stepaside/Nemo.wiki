@@ -7,7 +7,8 @@ ObjectFactory.Configure()
      // specifies default change tracking mode used by unit-of-work implementation
      // ChangeTrackingMode.Automatic - detect changes automatically and produce merge script
      // ChangeTrackingMode.Manual - developer is responsible for committing his/her own changes;
-     //                  unit-of-work implementation provides with object level commit/rollback functionality
+     //                  unit-of-work implementation provides object level commit/rollback functionality
+     //                  with implicit transaction
      // ChangeTrackingMode.Debug - same as Automatic except the merge script is not applied 
      //                            to the underlying storage, but sent to the output window
      .SetDefaultChangeTrackingMode(ChangeTrackingMode.Debug) 
