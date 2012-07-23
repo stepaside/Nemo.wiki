@@ -1,1 +1,28 @@
-To be completed
+Unit of work pattern is implemented using `ObjectScope` class. It provides an ability to Commit/Rollback changes made to a specific object instance. It also starts transaction implicitly when `ObjectScope` is declared.
+
+```c#
+using (new ObjectScope(customer, autoCommit: false))
+{
+    customer.CompanyName += "Test";
+    customer.Orders[0].ShipPostalCode = "11111";
+    customer.Orders.RemoveAt(1);
+
+    var o = ObjectFactory.Create<IOrder>();
+    o.CustomerId = customer.Id;
+    o.ShipPostalCode = "19115";
+    o.GenerateKey();
+    customer.Orders.Add(o);
+
+    // A developer may choose to rollback at any point thus wiping all the changes
+    // thus resetting the object state
+    //customer.Rollback();
+
+    // Since autoCommit option is set to false, a developer must call Commit method
+    // in order to preserve object changes; transaction will also be completed at this point
+    customer.Commit();
+}
+```
+
+**Note:** `ObjectScope` implementation uses `DialectProvider` when generating merge script. 
+Thus unit or work pattern is supported only for databases with `DialectProvider` implementations.
+As of now `DialectProvider` implementations distributed with Nemo are SQL Server (both pre and post SQL Server 2005) and MySQL.    
