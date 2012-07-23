@@ -16,5 +16,6 @@
   * Flexible column to property as well as property to property mapping options
   * Data conversion options (handling enumerations, nullable types, DBNull values, type coercion)
   * Key generation options
+  * Active Record through extension methods
  7. Targeting .Net 4.0 and higher
  8. Also available as [NuGet package](http://nuget.org/packages/Nemo)
