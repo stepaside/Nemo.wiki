@@ -10,7 +10,7 @@ public interface IOrder : IBusinessOrder
 }
 ```
 
-DBNull mapping to strings is handled similarly 
+DBNull mapping to strings is handled similarly:
 
 ```c#
 public interface ICustomer : IBusinessOrder
