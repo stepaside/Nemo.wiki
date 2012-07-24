@@ -34,10 +34,10 @@ Simple properties can be natively mapped from an underlying data object. A simpl
 * TimeSpan
 * Enum
 * Nullable<> of above-mentioned types
-* List<> of above-mentioned types (requires a ListConverter)
+* List<> of above-mentioned types (requires a `ListConverter`)
 * Byte[]
-* XmlDocument (requires an XmlTypeConverter)
-* XmlReader (requires an XmlReaderTypeConverter)
+* XmlDocument (requires an `XmlTypeConverter`)
+* XmlReader (requires an `XmlReaderTypeConverter`)
 
 A complex property is a property of the following type:
 * Any DTO (a class or interface marked with `IBusinessObject`)
