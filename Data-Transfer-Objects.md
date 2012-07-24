@@ -1,4 +1,4 @@
-All data transfer objects must implement `IBusinessObject` marker interface.
+All data transfer objects must implement `IBusinessObject` marker interface. 
 
 ###### [As interface](#interface)
 ```c#
@@ -21,6 +21,36 @@ public class Customer : IBusinessObject
      public IList<IOrder> Orders { get; set; }
 }   
 ```
+
+A DTO contains either simple or complex properties. 
+
+Simple properties can be natively mapped from an underlying data object. A simple property is a property of the following type:
+* Primitive (Boolean, Byte, SByte, Int16, UInt16, Int32, UInt32, Int64, UInt64, Char, Double, and Single).
+* Decimal
+* String
+* Guid
+* DateTime
+* DateTimeOffset
+* TimeSpan
+* Enum
+* Nullable<> of above-mentioned types
+* List<> of above-mentioned types (requires a ListConverter)
+* Byte[]
+* XmlDocument (requires an XmlTypeConverter)
+* XmlReader (requires an XmlReaderTypeConverter)
+
+A complex property is a property of the following type:
+* Any DTO (a class or interface marked with `IBusinessObject`)
+* Any List<> of DTO's
+* Any IList<> of DTO's
+  * It is a more flexible way to define collections within DTO's
+  * It facilitates a more robust implementation of immutability when calling AsReadOnly<> extension method
+  * Developer can apply an aspect to a property of type IList<>
+     * Sorted aspect - makes sure a collection is sorted
+     * Distinct aspect - makes sure a collection is a set of distinct values
+     * **Note:** IList<> with aspects is slower to serialize/deserialize
+
+Any property which does not fall into above-mentioned category will be ignored during data mapping. However, a developer may be able to populate those properties manually. *Note:* serialization supports wider range of data types, thus manually populated properties will be able to go on the wire.
 
 Using `ObjectFactory` a developer can 
  * [Instantiate](https://github.com/stepaside/Nemo/wiki/DTO-Instantiation) a DTO
