@@ -50,8 +50,7 @@ A complex property is a property of the following type:
      * Distinct aspect - makes sure a collection is a set of distinct values
      * **Note:** IList<> with aspects is slower to serialize/deserialize
 
-Any property which does not fall into above-mentioned category will be ignored during data mapping. However, a developer may be able to populate those properties manually.
-**Note:** serialization supports wider range of data types, thus manually populated properties will be able to go on the wire.
+Any property which does not fall into above-mentioned category will be ignored during data mapping. However, a developer may be able to populate those properties manually. **Note:** serialization supports wider range of data types, thus manually populated properties will be able to go on the wire.
 
 Using `ObjectFactory` a developer can 
  * [Instantiate](https://github.com/stepaside/Nemo/wiki/DTO-Instantiation) a DTO
