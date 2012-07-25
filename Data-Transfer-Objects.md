@@ -37,8 +37,8 @@ Simple properties can be natively mapped from an underlying data object. A simpl
 * DateTimeOffset
 * TimeSpan
 * Enum
-* Nullable<T> of above-mentioned types
-* List<T> of above-mentioned types (requires a `ListConverter`)
+* Nullable&lt;T> of above-mentioned types
+* List&lt;T> of above-mentioned types (requires a `ListConverter`)
 * Byte[]
 * XmlDocument (requires an `XmlTypeConverter`)
 * XmlReader (requires an `XmlReaderTypeConverter`)
