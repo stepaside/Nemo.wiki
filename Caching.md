@@ -16,15 +16,17 @@ using (new CacheScope(buffered: false))
 L2 is a shared cache; the implementation is provided by the external cache provider. The content can be controlled through various mechanisms: expiration policies, cache dependencies and cache API's. L2 cache comes in various flavors:
 
 <table>
-<thead>
 <tr>
-<td>&nbsp;</td>
-<th>Memcached</th>
-<th>Couchbase</th>
-<th>Redis</th>
-<th>Local Cache</th>
-<th>Replicated Local Cache</th>
-<th>Disk</th>
+<td rowspan="2" valign="bottom" align="center"><b><i>Features</i></b></td>
+<td colspan="6" align="center"><b><i>Cache Types</i></b></td>
+</tr>
+<tr>
+<td><b>Memcached</b></td>
+<td><b>Couchbase</b></td>
+<td><b>Redis</b></td>
+<td><b>Local Cache</b></td>
+<td><b>Replicated Local Cache</b></td>
+<td><b>Disk</b></td>
 </tr>
 <tr>
 <td><b>Out Of Process</b></td>
@@ -88,4 +90,3 @@ using (new CacheScope(cacheType: CacheType.Memcached))
 }
 // Upon exiting cache scope, all cache items that were created during cache scope lifetime will be automatically cleared
 ```
-
