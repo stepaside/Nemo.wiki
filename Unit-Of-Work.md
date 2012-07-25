@@ -14,7 +14,7 @@ using (new ObjectScope(customer, autoCommit: false))
     customer.Orders.Add(o);
 
     // A developer may choose to rollback at any point thus wiping all the changes
-    // thus resetting the object state
+    // and resetting the object state
     //customer.Rollback();
 
     // Since autoCommit option is set to false, a developer must call Commit method
