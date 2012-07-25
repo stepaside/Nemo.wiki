@@ -45,12 +45,12 @@ Simple properties can be natively mapped from an underlying data object. A simpl
 
 A complex property is a property of the following type:
 * Any DTO (a class or interface marked with `IBusinessObject`)
-* Any List<T> of DTO's
-* Any IList<T> of DTO's
+* Any List&lt;T> of DTO's
+* Any IList&lt;T> of DTO's
   * It is a more flexible way to define collections within DTO's
-  * It facilitates a more robust implementation of immutability when calling .AsReadOnly<T>() extension method
-  * Developer can apply an aspect to a property of type IList<T>
-     * Sorted aspect - makes sure a collection is sorted; when Sorted aspect is applied applied a collection is manifested as SortedList<T> (an implementation of IList<T>)
+  * It facilitates a more robust implementation of immutability when calling .AsReadOnly&lt;T>() extension method
+  * Developer can apply an aspect to a property of type IList&lt;T>
+     * Sorted aspect - makes sure a collection is sorted; when Sorted aspect is applied applied a collection is manifested as SortedList&lt;T> (an implementation of IList&lt;T>)
        ```c#
        public interface ICustomer : IBusinessObject
        {
@@ -60,7 +60,7 @@ A complex property is a property of the following type:
            IList<IOrder> Orders { get; set; }
        }
        ```
-     * Distinct aspect - makes sure a collection is a set of distinct values; when Distinct aspect is applied applied a collection is manifested as HashList<T> (an implementation of IList<T>)
+     * Distinct aspect - makes sure a collection is a set of distinct values; when Distinct aspect is applied applied a collection is manifested as HashList&lt;T> (an implementation of IList&lt;T>)
        ```c#
        public interface ICustomer : IBusinessObject
        {
@@ -70,9 +70,9 @@ A complex property is a property of the following type:
            IList<IOrder> Orders { get; set; }
        }
        ```
-     * Distinct and Sorted can be combined; however when both aspects are applied a collection is manifested as a SortedList<T>
-     * When aspects are applied to a property which is NOT an IList<T>, they are simply ignored
-     * **Note:** IList<T> with aspects is slower to serialize/deserialize
+     * Distinct and Sorted can be combined; however when both aspects are applied a collection is manifested as a SortedList&lt;T>
+     * When aspects are applied to a property which is NOT an IList&lt;T>, they are simply ignored
+     * **Note:** IList&lt;T> with aspects is slower to serialize/deserialize
 
 Any property which does not fall into above-mentioned category will be ignored during data mapping. However, a developer may be able to populate those properties manually. **Note:** serialization supports wider range of data types, thus manually populated properties will be able to go on the wire.
 
