@@ -1,5 +1,7 @@
 All data transfer objects must implement `IBusinessObject` marker interface. 
 
+### Declaring a data transfer object
+
 ###### [As interface](#interface)
 ```c#
 public interface ICustomer : IBusinessObject
@@ -21,6 +23,8 @@ public class Customer : IBusinessObject
      public IList<IOrder> Orders { get; set; }
 }   
 ```
+
+### Supported types
 
 A DTO contains either simple or complex properties. 
 
@@ -71,6 +75,8 @@ A complex property is a property of the following type:
      * **Note:** IList<> with aspects is slower to serialize/deserialize
 
 Any property which does not fall into above-mentioned category will be ignored during data mapping. However, a developer may be able to populate those properties manually. **Note:** serialization supports wider range of data types, thus manually populated properties will be able to go on the wire.
+
+### Supported operations
 
 Using `ObjectFactory` a developer can 
  * [Instantiate](https://github.com/stepaside/Nemo/wiki/DTO-Instantiation) a DTO
