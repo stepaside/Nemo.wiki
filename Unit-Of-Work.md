@@ -24,5 +24,5 @@ using (new ObjectScope(customer, autoCommit: false))
 ```
 
 **Note:** `ObjectScope` implementation uses `DialectProvider` when generating merge script. 
-Thus unit or work pattern is supported only for databases with `DialectProvider` implementations.
+Thus unit of work pattern is supported only for databases with `DialectProvider` implementations.
 As of now `DialectProvider` implementations distributed with Nemo are SQL Server (both pre and post SQL Server 2005) and MySQL.    
