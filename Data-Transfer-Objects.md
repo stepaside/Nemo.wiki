@@ -12,6 +12,11 @@ public interface ICustomer : IBusinessObject
      IList<IOrder> Orders { get; set; }
 }
 ```
+Generally using DTO's as interfaces is more flexible:
+* Agnostic of any ORM framework (EF4, Linq2Sql, NHibernate, etc.)
+* Ability to model DTO's using multiple inheritance  
+
+Interfaces normally do not work well with serialization: one has to know beforehand what concrete implementations of an interface can be encountered. That's is not an issue when using Nemo: Nemo serialization works well with both interfaces and classes. 
 
 ###### [As class](#class)
 ```c#
@@ -23,6 +28,7 @@ public class Customer : IBusinessObject
      public IList<IOrder> Orders { get; set; }
 }   
 ```
+A class can be any POCO. One can re-purpose EF4 or NHibernate POCO's (although NHibernate ISet is not supported) since mapping is convention based.
 
 ### Supported types
 
