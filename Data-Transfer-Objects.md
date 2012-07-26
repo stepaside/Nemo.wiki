@@ -2,22 +2,6 @@ All data transfer objects must implement `IBusinessObject` marker interface.
 
 ### Declaring a data transfer object
 
-###### <a id="interface"></a>As interface
-```c#
-public interface ICustomer : IBusinessObject
-{
-     [PrimaryKey, MapColumn("CustomerID")]
-     string Id { get; set; }
-     string CompanyName { get; set; }
-     IList<IOrder> Orders { get; set; }
-}
-```
-Generally using DTO's as interfaces is more flexible:
-* Agnostic of any ORM framework (EF4, Linq2Sql, NHibernate, etc.)
-* Ability to model DTO's using multiple inheritance  
-
-Interfaces normally do not work well with serialization: one has to know beforehand what concrete implementations of an interface can be encountered. That's is not an issue when using Nemo: Nemo serialization works well with both interfaces and classes. 
-
 ###### <a id="class"></a>As class
 ```c#
 public class Customer : IBusinessObject
@@ -28,7 +12,25 @@ public class Customer : IBusinessObject
      public IList<IOrder> Orders { get; set; }
 }   
 ```
-A class can be any POCO. One can re-purpose EF4 or NHibernate POCO's (although NHibernate ISet is not supported) since mapping is convention based.
+A class can be a POCO used with other ORM frameworks. One can re-purpose EF4 or NHibernate POCO's (although NHibernate ISet is not supported) since mapping is convention based.
+
+###### <a id="interface"></a>As interface
+```c#
+public interface ICustomer : IBusinessObject
+{
+     [PrimaryKey, MapColumn("CustomerID")]
+     string Id { get; set; }
+     string CompanyName { get; set; }
+     IList<IOrder> Orders { get; set; }
+}
+```
+Generally using DTO's as interfaces with Nemo is more flexible:
+* Provides ability to model DTO's using multiple inheritance
+* Facilitates version tolerant mapping
+* Provides support for immutable DTO's
+* Can be applied to POCO's used with other ORM frameworks
+
+Interfaces normally do not work well with serialization: one has to know beforehand what concrete implementations of an interface can be encountered. That's is not an issue when using Nemo: Nemo serialization works well with both interfaces and classes. 
 
 ### Supported types
 
