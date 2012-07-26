@@ -13,7 +13,7 @@
   * [Transactional](https://github.com/stepaside/Nemo/wiki/Unit-Of-Work) support
   * Rich [configuration](https://github.com/stepaside/Nemo/wiki/Configuration) options
   * Declarative validation
-  * Flexible column to property as well as property to property mapping options
+  * Flexible convention based [data mapping](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects#wiki-convention)
   * [Data conversion](https://github.com/stepaside/Nemo/wiki/Data-Conversion) options (handling enumerations, nullable types, DBNull values, type coercion)
   * Key generation options
   * Active Record through extension methods
