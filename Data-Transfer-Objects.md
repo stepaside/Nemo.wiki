@@ -2,7 +2,7 @@ All data transfer objects must implement `IBusinessObject` marker interface.
 
 ### Declaring a data transfer object
 
-###### [As interface](#interface)
+###### <a id="interface"></a>As interface
 ```c#
 public interface ICustomer : IBusinessObject
 {
@@ -18,7 +18,7 @@ Generally using DTO's as interfaces is more flexible:
 
 Interfaces normally do not work well with serialization: one has to know beforehand what concrete implementations of an interface can be encountered. That's is not an issue when using Nemo: Nemo serialization works well with both interfaces and classes. 
 
-###### [As class](#class)
+###### <a id="class"></a>As class
 ```c#
 public class Customer : IBusinessObject
 {
@@ -82,7 +82,7 @@ A complex property is a property of the following type:
 
 Any property which does not fall into above-mentioned category will be ignored during data mapping. However, a developer may be able to populate those properties manually. **Note:** serialization supports wider range of data types, thus manually populated properties will be able to go on the wire.
 
-### [Convention based mapping](#convention)
+### <a id="convention"></a>Convention based mapping
 
 As it is mentioned in one of the previous sections, data mapping in Nemo is convention based. More precisely, data mapping is based on property names and types. However, this may not not always be the case. Property names may not match when a column name (or a property name of a legacy object) is not the same as the property name of a DTO. In this case a developer would use `MapColumnAttribute` or (`MapPropertyAttribute` if mapping to another object). 
 Sometimes a type would not match. In this case there is a multitude of type converter attributes available to facilitate proper type mapping.
