@@ -4,8 +4,8 @@
  3. DB agnostic 
  4. [DTO](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects) mapping library
  5. Where [DTO's](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects) can be defined as 
-  * [Interfaces](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects#wiki-interface)
-  * [Classes](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects#wiki-class)
+  * [Interfaces](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects#interface)
+  * [Classes](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects#class)
  6. With
   * L1 and L2 [cache support](https://github.com/stepaside/Nemo/wiki/Caching)
   * Fast serialization (binary, XML and JSON)
@@ -13,7 +13,7 @@
   * [Transactional](https://github.com/stepaside/Nemo/wiki/Unit-Of-Work) support
   * Rich [configuration](https://github.com/stepaside/Nemo/wiki/Configuration) options
   * Declarative validation
-  * Flexible convention based [data mapping](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects#wiki-convention)
+  * Flexible convention based [data mapping](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects#convention)
   * [Data conversion](https://github.com/stepaside/Nemo/wiki/Data-Conversion) options (handling enumerations, nullable types, DBNull values, type coercion)
   * Key generation options
   * Active Record through extension methods
