@@ -86,8 +86,8 @@ Any property which does not fall into above-mentioned category will be ignored d
 
 ### <a id="convention"></a>Convention based mapping
 
-As it is mentioned in one of the previous sections, data mapping in Nemo is convention based. More precisely, data mapping is based on property names and types. However, this may not not always be the case. Property names may not match when a column name (or a property name of a legacy object) is not the same as the property name of a DTO. In this case a developer would use `MapColumnAttribute` or (`MapPropertyAttribute` if mapping to another object). 
-Sometimes a type would not match. In this case there is a multitude of type converter attributes available to facilitate proper type mapping.
+As it is mentioned in one of the previous sections, data mapping in Nemo is convention based. More precisely, data mapping is based on property names and types. However, this may not not always be the case: property name may not match with a column name (or a property name of a legacy object). In this case a developer would use `MapColumnAttribute` or (`MapPropertyAttribute` if mapping to another object). 
+Sometimes a type would not match either. In this case there is a multitude of type converter attributes available to facilitate proper type mapping.
 
 Mapping to a complex property is a bit more complicated. Take a look at the above-mentioned `ICustomer` interface. It declares a property Orders of type `IList<IOrder>`. Normally SQL query would not return a list of orders as a part of a customer row. Instead a query would produce two result sets: one with customer rows and another with order rows. What is needed a definition of a relation. In this case a developer would define a "foreign key" on `IOrder` which links orders and customers. To do that one has to use a combination of `PrimaryKeyAttribute` and `ReferencesAttribute` attributes. As one can see `ICustomer` utilizes `PrimaryKeyAttribute` in the example from one the previous sections. Here is how a developer would define a "foreign key" on `IOrder`:
 ```c#
