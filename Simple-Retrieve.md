@@ -4,6 +4,7 @@
  * Otherwise executes a stored procedure based on the configurable naming convention 
 
 ### Simple retrieve with dynamic parameters
+Dynamic parameters are defined as a list of lambda expressions.
 ```c#
 // By default executes Customer_Retrieve stored procedure
 var retrieve_customer_dyn = ObjectFactory.Retrieve<ICustomer>(parameters: new ParamList { CustomerID => "ALFKI" });
