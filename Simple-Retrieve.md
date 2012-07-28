@@ -23,7 +23,7 @@ var retrieve_customers_by_country = ObjectFactory.Retrieve<ICustomer>(operation:
                                                              parameters: new ParamList { Country => "USA" });
 ```
 
-### Simple retrieve with parameterized sql query instead of an operation
+### Simple retrieve with parameterized sql query instead of an operation name
 ```c#
 var retrieve_customer_sql = ObjectFactory.Retrieve<ICustomer>(
                                                sql: "select * from Customers where CustomerID = @CustomerID", 
