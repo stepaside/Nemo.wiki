@@ -44,8 +44,9 @@ Besides mapping to a single result query, it is possible to map to multi-result 
    // The following will also work
    // var lazy_customer = ((IMultiResult)retrieve_customer_with_orders_lazy).Retrieve<ICustomer>().FirsOrDefault();
    var lazy_orders = ((IMultiResult)retrieve_customer_with_orders_lazy).Retrieve<IOrder>();
-   // Notice lazy_customer.Order is not loaded with orders; 
-   // at this point it is up to a developer to to connect customers with relevant orders 
+   // Notice that lazy_customer.Order is not loaded with orders; 
+   // at this point it is up to a developer to link customers with relevant orders 
+   lazy_customer.Orders = lazy_orders.ToList();
    ```
 
 ### Mapping single row to multiple types
