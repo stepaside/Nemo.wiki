@@ -1,4 +1,4 @@
-All data transfer objects and POCO's must implement `IBusinessObject` marker interface. 
+All data transfer objects must implement `IBusinessObject` marker interface. 
 
 ### Declaring a data transfer object
 
