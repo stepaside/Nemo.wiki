@@ -58,7 +58,7 @@ A complex property is a property of the following type:
   * It is a more flexible way to define collections within DTO's
   * It facilitates a more robust implementation of immutability when calling .AsReadOnly&lt;T>() extension method
   * Developer can apply an aspect to a property of type IList&lt;T>
-     * Sorted aspect - makes sure a collection is sorted; when Sorted aspect is applied applied a collection is manifested as SortedList&lt;T> (an implementation of IList&lt;T>)
+     * Sorted aspect - makes sure a collection is sorted; when Sorted aspect is applied a collection is manifested as SortedList&lt;T> (an implementation of IList&lt;T>)
        ```c#
        public interface ICustomer : IBusinessObject
        {
@@ -68,7 +68,7 @@ A complex property is a property of the following type:
            IList<IOrder> Orders { get; set; }
        }
        ```
-     * Distinct aspect - makes sure a collection is a set of distinct values; when Distinct aspect is applied applied a collection is manifested as HashList&lt;T> (an implementation of IList&lt;T>)
+     * Distinct aspect - makes sure a collection is a set of distinct values; when Distinct aspect is applied a collection is manifested as HashList&lt;T> (an implementation of IList&lt;T>)
        ```c#
        public interface ICustomer : IBusinessObject
        {
