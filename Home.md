@@ -2,8 +2,8 @@
  1. Simple
  2. Fast 
  3. DB agnostic 
- 4. [DTO/POCO](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects) mapping library
- 5. Where [DTO's/POCO's](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects) can be defined as 
+ 4. [Object](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects) mapping library
+ 5. Where objects can be defined as 
   * [Classes](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects#wiki-class)  
   * [Interfaces](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects#wiki-interface)
  6. With
