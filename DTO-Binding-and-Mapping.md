@@ -1,6 +1,6 @@
 ### Bind vs. Map
  * Bind works only with interfaces 
- * Bind generates a dynamic proxy adapter which wraps an original instance thus forcing the same access on matched properties
+ * Bind generates a dynamic proxy adapter which wraps an original instance thus forcing the same access on matched properties (if property in underlying class is declared as read-only, it has to be declared as read-only in the target interface as well)
  * Map creates an instance an then generates a dynamic method to facilitate copying of data for matched properties
 
 ### Binding and mapping with legacy object
