@@ -1,8 +1,8 @@
 Nemo provides two key generation mechanisms. Both of them are applied declaratively using attributes:
-* Generate.NativeAttribute
-* Generate.UsingAttribute 
+* `Generate.NativeAttribute`
+* `Generate.UsingAttribute`
 
-Generate.NativeAttribute defers key generation to an underlying storage. All CUD operations are convention based stored procedures. Hence, properties with such an attribute produce output parameters when ObjectFactory.Insert is called. Nemo applies values of output parameters to pertinent properties as soon as an operation completes. Calling GenerateKey() method will not fill in the values of properties decorated with Generate.NativeAttribute.
+`Generate.NativeAttribute` defers key generation to an underlying storage. All CUD operations are convention based stored procedures. Hence, properties with such an attribute produce output parameters when `ObjectFactory.Insert` is called. Nemo applies values of output parameters to pertinent properties as soon as an operation completes. Calling `GenerateKey()` extension method will not fill in the values of properties decorated with `Generate.NativeAttribute`.
 ```c#
 public interface IOrder : IBusinessObject
 {
@@ -12,9 +12,9 @@ public interface IOrder : IBusinessObject
 }
 ```
 
-Generate.UsingAttribute uses an implementation of IIdGenerator interface. Nemo is shipped with two default implementations of the interface:
-* GuidGenerator
-* UniqueNegativeNumberGenerator
+Generate.UsingAttribute uses an implementation of `IIdGenerator` interface. Nemo is shipped with two default implementations of the interface:
+* `GuidGenerator`
+* `UniqueNegativeNumberGenerator`
 ```c#
 public interface IOrder : IBusinessObject
 {
@@ -24,7 +24,7 @@ public interface IOrder : IBusinessObject
 }
 ```
 
-Any time Insert (or Save) extension method is invoked, Nemo calls GenerateKey automatically provided that no key has been generated so far.
+Any time `Insert()` (or `Save()`) extension method is invoked, Nemo calls `GenerateKey()` automatically provided that no key has been generated so far.
 ```c#
 // Assuming UniqueNegativeNumberGenerator is used
 var order = ObjectFactory.Create<IOrder>();
@@ -34,7 +34,7 @@ order.Insert();
 Debug.Assert(order.OrderId < 0); // OrderId should be set during the insert
 ```
 
-Calling GenerateKey manually will not call it during insert anymore.
+Calling `GenerateKey()` extension method manually will not invoke it during the insert anymore.
 ```c#
 // Assuming UniqueNegativeNumberGenerator is used
 var order = ObjectFactory.Create<IOrder>();
