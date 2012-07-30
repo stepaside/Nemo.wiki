@@ -15,7 +15,7 @@
   * Declarative validation
   * Flexible convention based [data mapping](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects#wiki-convention)
   * [Data conversion](https://github.com/stepaside/Nemo/wiki/Data-Conversion) options (handling enumerations, nullable types, DBNull values, type coercion)
-  * Key generation options
+  * [Key generation](https://github.com/stepaside/Nemo/wiki/Key-Generation) options
   * Active Record through extension methods
  7. Targeting .Net 4.0 and higher
  8. Also available as [NuGet package](http://nuget.org/packages/Nemo)
