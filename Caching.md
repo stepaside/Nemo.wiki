@@ -68,6 +68,7 @@ L2 is a shared cache; the implementation is provided by the external cache provi
 
 A developer can configure L2 cache by defining Cache attribute on a DTO as well as by utilizing `CacheScope` class.
 
+###### Setup cache using Cache attribute
 ```c#
 // Cache all instances of ICustomer in a local cache
 [Cache(Type = CacheType.Local)]
@@ -80,6 +81,21 @@ public interface ICustomer : IBusinessObject
 }
 ```
 
+###### Externalizing caching options
+```c#
+// Cache all instances of ICustomer 
+// based on CustomerCache key inside .config file
+[Cache(ConfigurationKey= "CustomerCache")]
+public interface ICustomer : IBusinessObject
+{
+    [PrimaryKey, MapColumn("CustomerID")]
+    string Id { get; set; }
+    string CompanyName { get; set; }
+    IList<IOrder> Orders { get; set; }
+}
+```
+
+###### Setup cache using `CacheScope`
 ```c#
 // Set cache type to be Memcached 
 // CacheScope always overrides cache setting defined by Cache attribute
