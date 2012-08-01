@@ -42,10 +42,6 @@ ObjectFactory.Configure()
      // hash code is used primarily for object caching as well as for DTO equality comparer implementation
      .SetDefaultHashAlgorithm(HashAlgorithmName.Jenkins)
 
-     // specifies whether to enable distributed locking for distributed cache implementation;
-     // distributed locking in this context helps to alleviate thundering herd effect
-     .ToggleDistributedLocking(false)
-
      // this is self-explanatory
      .ToggleLogging(false)
 
@@ -56,5 +52,25 @@ ObjectFactory.Configure()
      // specifies whether to enable distributed lock verification;
      // distributed lock verification may be necessary only in a web-farm environment;
      // it is unnecessary in any single server environment
-     .ToggleDistributedLockVerification(false);
+     .ToggleDistributedLockVerification(false)
+
+     // specifies how Nemo should mitigate distributed cache contention (thundering herd problem)
+     // CacheContentionMitigationType.None - do nothing, let contention resolve on its own
+     //
+     // CacheContentionMitigationType.DistributedLocking - use distributed locks to resolve contention; 
+     //                                                    this would make sure that only one client within 
+     //                                                    the web farm will be able to populate missing cache      
+     //                                                    item while other clients will wait until cache item 
+     //                                                    becomes available
+     //
+     // CacheContentionMitigationType.UseStaleCache - if this option is used, every item is cached as an 
+     //                                               adapter `TemporalValue` which encapsulates the original 
+     //                                               item plus the actual expiration time; 
+     //                                               an adapter expiration time is actually extended by a 
+     //                                               configurable value (which is at least 1 minute, and 2 
+     //                                               minutes by default);
+     //                                               this option ensures that while only one process updates 
+     //                                               the cache item, others will not wait for it but instead       
+     //                                               use stale version of the cache
+     .SetCacheContentionMitigation(CacheContentionMitigationType.None);
 ```
