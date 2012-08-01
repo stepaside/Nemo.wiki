@@ -1,4 +1,4 @@
-All data transfer objects must implement `IBusinessObject` marker interface. 
+Nemo is a an object-relational mapper for DTO's and POCO's. There is no base class or any special attribute that one needs to decorate their POCO's and DTO's with. However, all objects must implement `IBusinessObject` marker interface.
 
 ### Declaring a data transfer object
 
