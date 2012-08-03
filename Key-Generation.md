@@ -34,7 +34,7 @@ order.Insert();
 Debug.Assert(order.OrderId < 0); // OrderId should be set during the insert
 ```
 
-Calling `GenerateKey()` extension method manually will not invoke it during the insert anymore.
+Once `GenerateKey()` extension method is invoked manually, it will not be invoked during the insert anymore.
 ```c#
 // Assuming UniqueNegativeNumberGenerator is used
 var order = ObjectFactory.Create<IOrder>();
