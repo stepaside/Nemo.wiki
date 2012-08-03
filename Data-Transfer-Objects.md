@@ -99,6 +99,7 @@ public interface IOrder : IBusinessObject
     ...
 }
 ```
+After setting up a relation, a developer can eager load a customer with all related orders.
 
 ### Supported operations
 
