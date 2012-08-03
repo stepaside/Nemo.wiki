@@ -103,7 +103,7 @@ After setting up a relation, a developer can eager load a customer with all rela
 
 ### Supported operations
 
-Nemo provides a variety of methods in order to facilitate effective use of POCO's and DTO's. Majority of those methods are static methods of the `ObjectFactory` class. Using `ObjectFactory` a developer can 
+Nemo provides a variety of operations in order to facilitate effective use of POCO's and DTO's. Majority of those operations are static methods of the `ObjectFactory` class. Using `ObjectFactory` a developer can 
  * [Instantiate](https://github.com/stepaside/Nemo/wiki/DTO-Instantiation) a DTO
  * [Map](https://github.com/stepaside/Nemo/wiki/DTO-Binding-and-Mapping) a DTO from any other (e.g., legacy) object
  * [Bind](https://github.com/stepaside/Nemo/wiki/DTO-Binding-and-Mapping) a DTO defined as interface to a any (e.g., legacy) object
