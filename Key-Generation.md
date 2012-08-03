@@ -24,7 +24,7 @@ public interface IOrder : IBusinessObject
 }
 ```
 
-Any time `Insert()` (or `Save()`) extension method is invoked, Nemo calls `GenerateKey()` automatically provided that no key has been generated so far.
+Any time `Insert()` (or `Save()`) extension method is invoked, Nemo calls `GenerateKey()` automatically ( provided that no key has been generated so far).
 ```c#
 // Assuming UniqueNegativeNumberGenerator is used
 var order = ObjectFactory.Create<IOrder>();
