@@ -2,7 +2,7 @@ Nemo provides two key generation mechanisms. Both of them are applied declarativ
 * `Generate.NativeAttribute`
 * `Generate.UsingAttribute`
 
-`Generate.NativeAttribute` defers key generation to an underlying storage. All CUD operations are convention based stored procedures. Hence, properties with such an attribute produce output parameters when `ObjectFactory.Insert` is called. Nemo applies values of output parameters to pertinent properties as soon as an operation completes. Calling `GenerateKey()` extension method will not fill in the values of properties decorated with `Generate.NativeAttribute`.
+`Generate.NativeAttribute` defers key generation to an underlying storage. All CUD operations in Nemo are convention based stored procedures. Hence, properties with such an attribute produce output parameters when `ObjectFactory.Insert` is called. Nemo applies values of output parameters to pertinent properties as soon as an operation completes. Calling `GenerateKey()` extension method will not fill in the values of properties decorated with `Generate.NativeAttribute`.
 ```c#
 public interface IOrder : IBusinessObject
 {
