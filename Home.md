@@ -12,7 +12,7 @@
      * Binary - very small footprint, one of the fastest and most compact binary serializer
      * XML - one of fastest XML serializer
      * JSON - one of fastest JSON serializer
-  * [Transactional](https://github.com/stepaside/Nemo/wiki/Unit-Of-Work) support
+  * [Unit of work](https://github.com/stepaside/Nemo/wiki/Unit-Of-Work) implementation
   * Immutable [read-only DTO's](https://github.com/stepaside/Nemo/wiki/Read-Only-DTO)
   * Rich [configuration](https://github.com/stepaside/Nemo/wiki/Configuration) options
   * Declarative validation
