@@ -10,7 +10,7 @@
   * L1 and L2 [cache support](https://github.com/stepaside/Nemo/wiki/Caching)
   * Fast serialization
      * Binary - very small footprint, one of the fastest and most compact binary serializer
-     * XML - fastest XML serializer supporting both element and attribute based serialization
+     * XML - fast XML serializer supporting both element and attribute based serialization
      * JSON - one of fastest JSON serializer
   * [Unit of work](https://github.com/stepaside/Nemo/wiki/Unit-Of-Work) implementation
   * Immutable [read-only DTO's](https://github.com/stepaside/Nemo/wiki/Read-Only-DTO)
