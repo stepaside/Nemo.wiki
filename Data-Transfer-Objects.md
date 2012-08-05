@@ -80,7 +80,7 @@ A complex property is a property of the following type:
        ```
      * Distinct and Sorted can be combined; however when both aspects are applied a collection is manifested as a SortedList&lt;T>
      * When aspects are applied to a property which is NOT an IList&lt;T>, they are simply ignored
-     * **Note:** IList&lt;T> with aspects is slower to serialize/deserialize
+     * **Note:** IList&lt;T> with aspects is slower to deserialize
 
 Any property which does not fall into above-mentioned category will be ignored during data mapping. However, a developer may be able to populate those properties manually. **Note:** serialization supports wider range of data types, thus manually populated properties will be able to go on the wire.
 
