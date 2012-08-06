@@ -72,5 +72,21 @@ ObjectFactory.Configure()
      //                                               this option ensures that while only one process updates 
      //                                               the cache item, others will not wait for it but instead       
      //                                               use stale version of the cache
-     .SetCacheContentionMitigation(CacheContentionMitigationType.None);
+     .SetCacheContentionMitigation(CacheContentionMitigationType.None)
+
+     // specifies default serialization mode used by Nemo binary serializer
+     // SerializationMode.Compact               - serialized data does not include property names; 
+     //                                           inclusion of the property names provides version tolerant 
+     //                                           deserialization, thus this mode does not guarantee any
+     //                                           version compatibility;
+     //                                           by selecting this mode the resulting binary footprint 
+     //                                           becomes smaller and property data is written in the 
+     //                                           order it appears in the class/interface declaration; 
+     //                                           properties marked with DoNotSerialize attribute are 
+     //                                           skipped
+     // SerializationMode.SerializeAll          - ignore DoNotSerialize  attribute during serialization
+     // SerializationMode.IncludePropertyNames  - include property names in serialized data; this mode 
+     //                                           provides version tolerant deserialization given that 
+     //                                           properties are added to the class/interface declaration
+     .SetDefaultSerializationMode(SerializationMode.Compact);
 ```
