@@ -21,4 +21,4 @@
   * [Key generation](https://github.com/stepaside/Nemo/wiki/Key-Generation) options
   * Active Record through extension methods
  7. Targeting .Net 4.0 and higher
- 8. Also available as [NuGet package](http://nuget.org/packages/Nemo)
+ 8. Install [NuGet package](http://nuget.org/packages/Nemo)
