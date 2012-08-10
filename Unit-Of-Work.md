@@ -14,7 +14,7 @@ using (new ObjectScope(customer, autoCommit: false))
     customer.Orders.Add(o);
 
     // A developer may access original instance to compare property values
-    // var hasNew = customer.Old().Orders.Count == customer.Orders.Count;
+    // var hasNewOrders = customer.Old().Orders.Count == customer.Orders.Count;
 
     // A developer may choose to rollback at any point thus wiping all the changes
     // and resetting the object state
