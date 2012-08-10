@@ -1,12 +1,13 @@
 ### Nemo is a
  1. Simple
  2. Fast 
- 3. DB agnostic 
- 4. [Object](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects) mapping library
- 5. Where objects can be defined as 
+ 3. Convention-based
+ 4. DB agnostic 
+ 5. [Object](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects) mapping library
+ 6. Where objects can be defined as 
   * [Classes](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects#wiki-class)  
   * [Interfaces](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects#wiki-interface)
- 6. With
+ 7. With
   * L1 and L2 [cache support](https://github.com/stepaside/Nemo/wiki/Caching)
   * Fast serialization
      * Binary - very small footprint, one of the fastest and most compact binary serializer
@@ -20,5 +21,5 @@
   * [Data type conversion](https://github.com/stepaside/Nemo/wiki/Data-Type-Conversion) options (handling enumerations, nullable types, DBNull values, type coercion)
   * [Key generation](https://github.com/stepaside/Nemo/wiki/Key-Generation) options
   * Active Record through extension methods
- 7. Targeting .Net 4.0 and higher
- 8. Install [NuGet package](http://nuget.org/packages/Nemo)
+ 8. Targeting .Net 4.0 and higher
+ 9. Install [NuGet package](http://nuget.org/packages/Nemo)
