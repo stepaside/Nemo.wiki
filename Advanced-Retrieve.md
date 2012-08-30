@@ -16,7 +16,7 @@ Besides mapping to a single result query, it is possible to map to multi-result 
    // Notice that customer.Orders is loaded with relevant IOrder instances
    ```
   
-   **Note:** In order fo eager load to work with multiple DTO types, a developer needs to setup reference relations similar to defining a foreign key
+   **Note:** In order for eager load to work with multiple DTO types, a developer needs to setup reference relations similar to defining a foreign key
 
    ```c#
    public interface IOrder : IBusinessObject
