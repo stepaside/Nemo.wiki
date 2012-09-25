@@ -1,7 +1,7 @@
 ### Nemo is a
  1. Simple
  2. Fast 
- 3. [Convention-based](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects#wiki-convention)
+ 3. Convention-based
  4. DB agnostic 
  5. [Object](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects) mapping library
  6. Where objects can be defined as 
