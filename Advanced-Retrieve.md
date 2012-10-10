@@ -1,5 +1,25 @@
 ### Mapping to multiple types
 
+All samples assume the following entity definition:
+
+   ```c#
+   public interface ICustomer : IBusinessObject
+   {
+       [PrimaryKey, MapColumn("CustomerID")]
+       string Id { get; set; }
+       string CompanyName { get; set; }
+       IList<IOrder> Orders { get; set; }
+   }
+
+   public interface IOrder : IBusinessObject
+   {
+       int OrderId { get; set; }
+       [References(typeof(ICustomer))]
+       string CustomerId { get; set; }
+       string ShipPostalCode { get; set; }
+   }
+   ```
+
 Besides mapping to a single result query, it is possible to map to multi-result query. However, this can be done eagerly or lazily by specifying an appropriate FetchMode value.
 
  * FetchMode.Eager - forces to load all the data from the data source; 
@@ -17,16 +37,6 @@ Besides mapping to a single result query, it is possible to map to multi-result 
    ```
   
    **Note:** In order for eager load to work with multiple DTO types, a developer needs to setup reference relations similar to defining a foreign key
-
-   ```c#
-   public interface IOrder : IBusinessObject
-   {
-       int OrderId { get; set; }
-       [References(typeof(ICustomer))]
-       string CustomerId { get; set; }
-       string ShipPostalCode { get; set; }
-   }
-   ```
 
  * FetchMode.Lazy - provides a stream of data as `IMultiResult` interface;
    client's code is responsible for consuming the data from the stream
