@@ -88,5 +88,17 @@ ObjectFactory.Configure()
      // SerializationMode.IncludePropertyNames  - include property names in serialized data; this mode 
      //                                           provides version tolerant deserialization given that 
      //                                           properties are added to the class/interface declaration
-     .SetDefaultSerializationMode(SerializationMode.Compact);
+     .SetDefaultSerializationMode(SerializationMode.Compact)
+
+     // specifies whether to enable delete statement generation vs. resorting to 
+     // a naming convention based stored procedure; this works only with Delete() extension method;
+     .ToggleGenerateDeleteSql(false)
+
+     // specifies whether to enable insert statement generation vs. resorting to 
+     // a naming convention based stored procedure; this works only with Insert() extension method;
+     .ToggleGenerateInsertSql(false)
+
+     // specifies whether to enable update statement generation vs. resorting to 
+     // a naming convention based stored procedure; this works only with Update() extension method;
+     .ToggleGenerateUpdateSql(false);
 ```
