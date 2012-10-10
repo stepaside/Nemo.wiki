@@ -99,7 +99,7 @@ public interface IOrder : IBusinessObject
     ...
 }
 ```
-After setting up a relation, a developer can [eager load](https://github.com/stepaside/Nemo/wiki/Advanced-Retrieve#eager) a customer with all related orders.
+After setting up a relation, a developer can [eager load](https://github.com/stepaside/Nemo/wiki/Advanced-Retrieve#wiki-eager) a customer with all related orders.
 
 ### Supported operations
 
