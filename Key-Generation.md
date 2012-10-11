@@ -12,7 +12,7 @@ public interface IOrder : IBusinessObject
 }
 ```
 
-Generate.UsingAttribute uses an implementation of `IIdGenerator` interface. Nemo is shipped with two default implementations of the interface:
+`Generate.UsingAttribute` uses an implementation of `IIdGenerator` interface. Nemo is shipped with two default implementations of the interface:
 * `GuidGenerator`
 * `UniqueNegativeNumberGenerator`
 ```c#
