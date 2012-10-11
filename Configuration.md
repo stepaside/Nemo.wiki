@@ -63,8 +63,8 @@ ObjectFactory.Configure()
      //                                                    item while other clients will wait until cache item 
      //                                                    becomes available
      //
-     // CacheContentionMitigationType.UseStaleCache - if this option is used, every item is cached as an 
-     //                                               adapter `TemporalValue` which encapsulates the original 
+     // CacheContentionMitigationType.UseStaleCache - if this option is used, every item is cached as a 
+     //                                               TemporalValue adapter instance which encapsulates the original 
      //                                               item plus the actual expiration time; 
      //                                               an adapter expiration time is actually extended by a 
      //                                               configurable value (which is at least 1 minute, and 2 
@@ -73,6 +73,9 @@ ObjectFactory.Configure()
      //                                               the cache item, others will not wait for it but instead       
      //                                               use stale version of the cache
      .SetCacheContentionMitigation(CacheContentionMitigationType.None)
+
+     // specifies default stale cache timeout in minutes
+     .SetStaleCacheTimeout(2)
 
      // specifies default serialization mode used by Nemo binary serializer
      // SerializationMode.Compact               - serialized data does not include property names; 
