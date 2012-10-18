@@ -1,4 +1,4 @@
-Nemo provides an ability to guard each instance against modifications thus facilitating immutability. Also read-only objects can not participate in CRUD operations. For this feature to work a DTO must be defined as an interface. This feature works on the whole object graph and not just top level properties.
+Nemo provides an ability to guard each POCO or DTO instance against modifications as well as preventing those objects from participating in CRUD operations, thus facilitating immutability. For this feature to work a DTO must be defined as an interface. This feature works on the whole object graph and not just top level properties.
 
 ```c#
 // Retreive an ICustomer instance
