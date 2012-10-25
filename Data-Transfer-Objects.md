@@ -12,7 +12,7 @@ public class Customer : IBusinessObject
      public IList<IOrder> Orders { get; set; }
 }   
 ```
-A class can be a POCO that is used with other ORM frameworks as long as it is marked as `IBusinessObject`. One can re-purpose EF4 or NHibernate POCO's (although NHibernate `ISet` is not supported) since mapping is convention based.
+A class can be a POCO that is used with other ORM frameworks as long as it is marked as `IBusinessObject`. One can re-purpose EF or NHibernate POCO's (although NHibernate `ISet` is not supported) since mapping is convention based.
 
 ###### <a id="interface"></a>As interface
 ```c#
