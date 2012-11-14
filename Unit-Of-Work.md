@@ -1,7 +1,7 @@
 Unit of work pattern is implemented using `ObjectScope` class. It provides an ability to Commit/Rollback changes made to a specific object instance. It also starts transaction implicitly when `ObjectScope` is declared.
 
 ```c#
-using (new ObjectScope(customer, autoCommit: false))
+using (ObjectScope.New(customer, autoCommit: false))
 {
     customer.CompanyName += "Test";
     customer.Orders[0].ShipPostalCode = "11111";
