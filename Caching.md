@@ -24,8 +24,8 @@ L2 is a shared cache; the implementation is provided by the external cache provi
 <td><b>Memcached</b></td>
 <td><b>Couchbase</b></td>
 <td><b>Redis</b></td>
-<td><b>Local Cache</b></td>
-<td><b>Replicated Local Cache</b></td>
+<td><b>Memory Cache</b></td>
+<td><b>Distributed Memory Cache</b></td>
 <td><b>Disk</b></td>
 </tr>
 <tr>
