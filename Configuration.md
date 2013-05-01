@@ -51,7 +51,7 @@ ObjectFactory.Configure()
 
      // specifies default distributed lock timeout in seconds;
      // distributed lock is applied in cache contention mitigation purposes
-     .ToggleDistributedLockTimeout(60)
+     .SetDistributedLockTimeout(60)
 
      // specifies default stale cache timeout in minutes
      .SetStaleCacheTimeout(2)
