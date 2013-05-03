@@ -2,7 +2,10 @@ Configuration must be initialized on application start-up. In case it is not, de
 ```c#
 ObjectFactory.Configure()
      // default L2 cache lifetime in seconds
-     .SetCacheLifeTime(3600)
+     .SetDefaultCacheLifeTime(3600)
+
+     // specifies default connection name from connectionStrings configuration section
+     .SetDefaultConnectionName("DbConnection")
           
      // specifies default change tracking mode used by unit-of-work implementation
      // ChangeTrackingMode.Automatic - detect changes automatically and produce merge script
@@ -27,7 +30,7 @@ ObjectFactory.Configure()
      // ContextLevelCacheType.LazyList - cache as much data as necessary
      // ContextLevelCacheType.List - cache all data returned
      // ContextLevelCacheType.None - turn off L1 cache by default
-     .SetContextLevelCache(ContextLevelCacheType.LazyList)
+     .SetDefaultContextLevelCache(ContextLevelCacheType.LazyList)
 
      // specifies stored procedure naming convention
      .SetDefaultOperationNamingConvention(OperationNamingConvention.PrefixTypeName_Operation)
@@ -42,12 +45,15 @@ ObjectFactory.Configure()
      // hash code is used primarily for object caching as well as for DTO equality comparer implementation
      .SetDefaultHashAlgorithm(HashAlgorithmName.Jenkins)
 
+     // specifies secret key to be used with HMAC hash algorithms
+     .SetSecretKey("secret")
+
      // this is self-explanatory
-     .ToggleLogging(false)
+     .SetLogging(false)
 
      // specifies whether to enable cache collision detection;
      // collision detection works only if two (or more) DTO's of different types produce the same hash code
-     .ToggleCacheCollisionDetection(false)
+     .SetCacheCollisionDetection(false)
 
      // specifies default distributed lock timeout in seconds;
      // distributed lock is applied in cache contention mitigation purposes
@@ -74,13 +80,13 @@ ObjectFactory.Configure()
 
      // specifies whether to enable delete statement generation vs. resorting to 
      // a naming convention based stored procedure; this works only with Delete() extension method;
-     .ToggleGenerateDeleteSql(false)
+     .SetGenerateDeleteSql(false)
 
      // specifies whether to enable insert statement generation vs. resorting to 
      // a naming convention based stored procedure; this works only with Insert() extension method;
-     .ToggleGenerateInsertSql(false)
+     .SetGenerateInsertSql(false)
 
      // specifies whether to enable update statement generation vs. resorting to 
      // a naming convention based stored procedure; this works only with Update() extension method;
-     .ToggleGenerateUpdateSql(false);
+     .SetGenerateUpdateSql(false);
 ```
