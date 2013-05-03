@@ -66,7 +66,7 @@ A developer can configure L2 cache by defining Cache attribute on a DTO as well 
 ###### Setup cache using Cache attribute
 ```c#
 // Cache all instances of ICustomer in a local cache
-[Cache(Type = CacheType.Local)]
+[Cache(Type = typeof(MemoryCacheProvider))]
 public interface ICustomer : IBusinessObject
 {
     [PrimaryKey, MapColumn("CustomerID")]
@@ -94,7 +94,7 @@ public interface ICustomer : IBusinessObject
 ```c#
 // Set cache type to be Memcached 
 // CacheScope always overrides cache setting defined by Cache attribute
-using (new CacheScope(cacheType: CacheType.Memcached))
+using (new CacheScope(cacheType: typeof(MemcachedCacheProvider))
 {
     // For the following execution ICustomer instance will be cached using Memcached cache provider
     ObjectFactory.Retrieve<ICustomer>(parameters: new ParamList { CustomerID => "ALFKI" });
