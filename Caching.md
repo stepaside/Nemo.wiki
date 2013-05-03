@@ -18,14 +18,13 @@ L2 is a shared cache; the implementation is provided by the external cache provi
 <table>
 <tr>
 <td rowspan="2" valign="bottom" align="center"><b><i>Features</i></b></td>
-<td colspan="6" align="center"><b><i>Cache Types</i></b></td>
+<td colspan="5" align="center"><b><i>Cache Types</i></b></td>
 </tr>
 <tr>
 <td><b>Memcached</b></td>
 <td><b>Couchbase</b></td>
 <td><b>Redis</b></td>
 <td><b>Memory Cache</b></td>
-<td><b>Distributed Memory Cache</b></td>
 <td><b>Disk</b></td>
 </tr>
 <tr>
@@ -33,7 +32,6 @@ L2 is a shared cache; the implementation is provided by the external cache provi
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
-<td>No</td>
 <td>No</td>
 <td>Yes</td>
 </tr>
@@ -43,7 +41,6 @@ L2 is a shared cache; the implementation is provided by the external cache provi
 <td>Yes</td>
 <td>Yes</td>
 <td>No</td>
-<td>Yes</td>
 <td>No</td>
 </tr>
 <tr>
@@ -53,14 +50,12 @@ L2 is a shared cache; the implementation is provided by the external cache provi
 <td>Yes</td>
 <td>No</td>
 <td>No</td>
-<td>No</td>
 </tr>
 <tr>
 <td><b>Persistent</b></td>
 <td>No</td>
 <td>Yes</td>
 <td>Yes</td>
-<td>No</td>
 <td>No</td>
 <td>Yes</td>
 </tr>
