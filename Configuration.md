@@ -88,5 +88,13 @@ ObjectFactory.Configure()
 
      // specifies whether to enable update statement generation vs. resorting to 
      // a naming convention based stored procedure; this works only with Update() extension method;
-     .SetGenerateUpdateSql(false);
+     .SetGenerateUpdateSql(false)
+
+     // specifies default L2 cache provider
+     .SetDefaultCacheProvider(typeof(MemcachedCacheProvider)
+
+     // specifies default persistent cache provider used to keep track of all the cache keys;
+     // the provider must implement IPersistentCacheProvider interface;
+     // this is used for cache invalidation by query (exact) or by type and parameter names/values (partial)
+     .SetTrackingCacheProvider(typeof(RedisCacheProvider);
 ```
