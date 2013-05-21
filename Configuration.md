@@ -93,8 +93,12 @@ ObjectFactory.Configure()
      // specifies default L2 cache provider
      .SetDefaultCacheProvider(typeof(MemcachedCacheProvider)
 
-     // specifies default persistent cache provider used to keep track of all the cache keys;
+     // specifies default persistent cache provider used to keep track of all the cached query keys;
      // the provider must implement IPersistentCacheProvider interface;
-     // this is used for cache invalidation by query (exact) or by type and parameter names/values (partial)
-     .SetTrackingCacheProvider(typeof(RedisCacheProvider);
+     // this is used for invalidation of cache dependencies
+     .SetTrackingCacheProvider(typeof(RedisCacheProvider))
+
+     // specifies default value to indicate whether cache dependency invalidatation uses versioned queries vs. tracked queries
+     // this approach is an alternative to the query tracking
+     .SetQueryInvalidationByVersion(false);
 ```
