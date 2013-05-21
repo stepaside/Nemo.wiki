@@ -101,3 +101,46 @@ using (new CacheScope(cacheType: typeof(MemcachedCacheProvider))
 }
 // Upon exiting cache scope, all cache items that were created during cache scope lifetime will be automatically cleared
 ```
+
+###### Setup cache dependencies
+Currently Delete and Update methods will automatically purge/invalidate cache if the operation is successful. For example,
+
+```c#
+var customer = ObjectFactory.Retrieve<ICustomer>(new ParamList { { CustomerId => "ALFKI" } }).First();
+customer.Update() // Invalidates cache for customer
+// The following call hits the database
+customer = ObjectFactory.Retrieve<ICustomer>(new ParamList { { CustomerId => "ALFKI" } }).First();
+```
+
+Insert, however, is a bit more challenging. If one wants to invalidate objects which are not part of the object graph then we can't simply guess what those objects are. We also can't invlidate freshly created object simply because it hasn't participated in any queries yet. This is where cache dependencies come into play. Let's add a dependency to the definition of `ICustomer`.
+
+```c#
+[Cache(Type = typeof(MemoryCacheProvider))]
+[QueryDependency("CompanyName")]
+public interface ICustomer : IBusinessObject
+{
+    [PrimaryKey, MapColumn("CustomerID")]
+    string Id { get; set; }
+    string CompanyName { get; set; }
+    IList<IOrder> Orders { get; set; }
+}
+```
+
+Once a new customer is added, all queries which were executed using CompanyName as one of the parameters will be invalidated.
+
+Here is another example: a user is assigned a license which gives him/her an access to a particular product/application
+
+```c#
+[Cache(Type = typeof(MemoryCacheProvider))]
+[QueryDependency("UserId")]
+[QueryDependency("ApplicationId")]
+public class License : IBusinessObject
+{
+    [PrimaryKey(Position = 0)]
+    public int UserId { get; set; }
+    [PrimaryKey(Position = 1)]
+    public int ApplicationId { get; set; }
+}
+```
+
+In this case we set dependencies to invalidate all licenses that were retrieved using either a supplied user id or application id.
