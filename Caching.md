@@ -126,14 +126,13 @@ public interface ICustomer : IBusinessObject
 }
 ```
 
-Once a new customer is added, all queries which were executed using CompanyName as one of the parameters will be invalidated.
+Once a new customer is added, all queries which were executed using CompanyName as one of the parameters will be invalidated. 
 
-Here is another example: a user is assigned a license which gives him/her an access to a particular product/application
+One can also use more than one query dependency. Here is an example: a user is assigned a license which gives him/her an access to a particular product/application
 
 ```c#
 [Cache(Type = typeof(MemoryCacheProvider))]
-[QueryDependency("UserId")]
-[QueryDependency("ApplicationId")]
+[QueryDependency("UserId"), QueryDependency("ApplicationId")]
 public class License : IBusinessObject
 {
     [PrimaryKey(Position = 0)]
@@ -144,3 +143,5 @@ public class License : IBusinessObject
 ```
 
 In this case we set dependencies to invalidate all licenses that were retrieved using either a supplied user id or application id.
+
+**Note:** Use of `QueryDependency` is optional since Nemo tries to use more aggressive invalidation in case no dependency is specified. If this is the case, Nemo will generate query dependencies based on the simple properties of the inserted object. As it was mentioned, this may invlidate more queires than needed.
