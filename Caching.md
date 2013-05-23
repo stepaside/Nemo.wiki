@@ -126,7 +126,7 @@ public interface ICustomer : IBusinessObject
 }
 ```
 
-Once a new customer is added, all queries which were executed using CompanyName as one of the parameters will be invalidated. 
+Once a new customer is added, all queries which were executed using CompanyName parameter which value equals to the CompanyName property of the inserted object will be invalidated. 
 
 One can also use more than one query dependency. Here is an example: a user is assigned a license which gives him/her an access to a particular product/application
 
