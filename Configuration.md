@@ -82,6 +82,11 @@ ObjectFactory.Configure()
      // a naming convention based stored procedure; this works only with Delete() extension method;
      .SetGenerateDeleteSql(false)
 
+     // specifies audit log provider implementation; audit log provider must inherit from AuditLogProvider class;
+     // when audit log provider is specified all CUD operations are audited and submitted to the provider;
+     // by default audit log provider is not set
+     .SetAuditLogProvider(aufitLogProviderType)
+
      // specifies whether to enable insert statement generation vs. resorting to 
      // a naming convention based stored procedure; this works only with Insert() extension method;
      .SetGenerateInsertSql(false)
@@ -95,10 +100,19 @@ ObjectFactory.Configure()
 
      // specifies default persistent cache provider used to keep track of all the cached query keys;
      // the provider must implement IPersistentCacheProvider interface;
-     // this is used for invalidation of cache dependencies
+     // this is used for invalidation of queries and cache dependencies
      .SetTrackingCacheProvider(typeof(RedisCacheProvider))
 
-     // specifies default value to indicate whether cache dependency invalidatation uses versioned queries vs. tracked queries
-     // this approach is an alternative to the query tracking
-     .SetQueryInvalidationByVersion(false);
+     // specifies default revision cache provider used to keep track of all query key revisions;
+     // the provider must implement both IPersistentCacheProvider and IRevisionProvider interfaces;
+     // this is used for invalidation of queries and cache dependencies
+     .SetRevisionCacheProvider(typeof(RedisCacheProvider))
+
+     // specifies default query invalidation strategy
+     // this is a list of possible values:
+     //   TrackAndRemove - track query keys and then remove them from the used cache provider; keys are tracked indefinitely
+     //   TrackAndIncrement - track query keys and maintain query key version; instead of removing the key the version is bumped leaving the key to be evicted by the cache provider
+     //   QuerySignature - based on compuitation of query signature (will be covered lately)
+     //   DelayedQuerySignature - based on compuitation of query signature (will be covered lately)
+     .SetCacheInvalidationStrategy(CacheInvalidationStrategy.TrackAndRemove);
 ```
