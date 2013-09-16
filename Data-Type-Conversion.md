@@ -21,3 +21,15 @@ public interface ICustomer : IBusinessOrder
     string CompanyName { get; set; }
 }
 ```
+
+It is also easy to convert comma-delimited text values into a list:
+
+```c#
+public interface ICustomer : IBusinessOrder
+{
+    string CustomerId { get; set; }
+    ...
+    [TypeConverter(typeof(ListConverter<int>))]
+    List<int> string OrderIdList { get; set; }
+}
+```
