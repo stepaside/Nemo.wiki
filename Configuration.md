@@ -112,7 +112,7 @@ ObjectFactory.Configure()
      // this is a list of possible values:
      //   TrackAndRemove - track query keys and then remove them from the used cache provider; keys are tracked indefinitely
      //   TrackAndIncrement - track query keys and maintain query key version; instead of removing the key the version is bumped leaving the key to be evicted by the cache provider
-     //   QuerySignature - based on compuitation of query signature (will be covered lately)
-     //   DelayedQuerySignature - based on compuitation of query signature (will be covered lately)
+     //   QuerySignature - based on compuitation of query signature (will be covered later)
+     //   DelayedQuerySignature - based on compuitation of query signature (will be covered later)
      .SetCacheInvalidationStrategy(CacheInvalidationStrategy.TrackAndRemove);
 ```
