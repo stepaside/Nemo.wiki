@@ -1,4 +1,4 @@
-Here is the step-by-step example of Active Record Pattern implementation with Nemo. 
+Here is the step-by-step example of Active Record Pattern implementation with Nemo. Although all CUD methods are not part of the objects they are available as extension methods and assume a match between an entity and a data row.
 
 ### Step 1: Configure Nemo
 
