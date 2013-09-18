@@ -12,6 +12,7 @@ ConfigurationFactory.Configure()
 ### Step 2: Define Entities
 
 ```c#
+[Table("Customers")]
 public class Customer : IBusinessObject
 {
      [MapColumn("CustomerID", PrimaryKey]
@@ -21,6 +22,7 @@ public class Customer : IBusinessObject
      public List<Order> Orders get; set; }
 }
 
+[Table("Orders")]
 public class Order : IBusinessObject
 {
      [MapColumn("OrderID", PrimaryKey]
