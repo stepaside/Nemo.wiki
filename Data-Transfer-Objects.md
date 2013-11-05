@@ -101,6 +101,29 @@ public interface IOrder : IBusinessObject
 ```
 After setting up a relation, a developer can [eager load](https://github.com/stepaside/Nemo/wiki/Advanced-Retrieve#wiki-eager) a customer with all related orders.
 
+### Persistence ignorance
+
+All examples use attributes to define object mapping meta-data. However, one can follow persistence ignorance pattern if desired. All is needed is to define mapping class which inherits from `EntityMap<T>` class. Here is a sample class definition:
+```c#
+public class Customer : IBusinessObject
+{
+    public string Id { get; set; }
+    public string Name { get; set; }
+    public string Notes { get; set; }
+}
+
+public class CustomerMap : EntityMap<Customer>
+{
+    public CustomerMap()
+    {
+        TableName = "Customers";
+        Property(c => c.Id).Column("CustomerID").Parameter("CustomerID").PrimaryKey();
+        Property(c => c.Name).Column("CustomerName");
+        Property(c => c.Notes).Not.Persistent().Not.Serializable();
+    }
+}
+```
+
 ### Supported operations
 
 Nemo provides a variety of operations in order to facilitate effective use of POCO's and DTO's. Majority of those operations are static methods of the `ObjectFactory` class. Using `ObjectFactory` a developer can 
