@@ -25,9 +25,9 @@ public class Customer : IBusinessObject
 [Table("Orders")]
 public class Order : IBusinessObject
 {
-     [MapColumn("OrderID", PrimaryKey]
+     [MapColumn("OrderID"), PrimaryKey]
      public int Id { get; set; }
-     [MapColumn("CustomerID", References(typeof(Customer))]
+     [MapColumn("CustomerID"), References(typeof(Customer))]
      public string CustomerId { get; set; }
      public string ShipPostalCode { get; set; }
 }
