@@ -62,7 +62,7 @@ using (ObjectScope.New(customer, autoCommit: false))
      customer.Orders[0].ShipPostalCode = "11111";
      customer.Orders.RemoveAt(1);
 
-     var o = ObjectFactory.Create<IOrder>();
+     var o = new Order();
      o.CustomerId = customer.Id;
      o.ShipPostalCode = "22222";
      customer.Orders.Add(o);
