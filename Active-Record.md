@@ -15,9 +15,9 @@ ConfigurationFactory.Configure()
 [Table("Customers")]
 public class Customer : IBusinessObject
 {
-     [MapColumn("CustomerID", PrimaryKey]
+     [MapColumn("CustomerID"), PrimaryKey]
      public string Id { get; set; }
-     [MapColumn("CustomerName"]
+     [MapColumn("CustomerName")]
      public string Name { get; set; }
      public List<Order> Orders get; set; }
 }
