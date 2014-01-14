@@ -153,4 +153,4 @@ public class License : IBusinessObject
 
 In this case we set dependencies to invalidate all licenses that were retrieved using either a supplied user id or application id.
 
-**Note:** Use of `QueryDependency` is optional since Nemo tries to use more aggressive invalidation in case no dependency is specified. If this is the case, Nemo will generate query dependencies based on the simple properties of the inserted object. As it was mentioned, this may invlidate more queires than needed.
+**Note:** Use of `QueryDependency` is optional since Nemo tries to use more aggressive invalidation in case no dependency is specified. If this is the case, Nemo will generate query dependencies based on the simple properties of the inserted object. As it was mentioned, this may invalidate more queries than needed.
