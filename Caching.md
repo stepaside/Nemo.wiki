@@ -1,6 +1,15 @@
 L1 cache is a "session" based, short lived, non persistent and not shared cache.
 It is also referred to as "buffering" or context level cache within Nemo. 
 The content lives in the memory of the executing thread; however some setup is required for ASP.NET applications.
+
+```c#
+//HttpApplication.PostAuthenticateRequest event handler
+protected void Application_OnPostAuthenticateRequest(object sender, EventArgs e)
+{
+    Thread.CurrentPrincipal = new ThreadedPrincipal(Thread.CurrentPrincipal) 
+    HttpContext.Current.User = new ThreadedPrincipal(HttpContext.Current.User) 
+}
+```
 Although L1 cache type can be configured globally, it can also be enabled/disabled for a specific region of code using `CacheScope` class.
 
 ```c#
