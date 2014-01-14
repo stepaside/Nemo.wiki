@@ -56,7 +56,7 @@ L2 is a shared cache; the implementation is provided by the external cache provi
 <td><b>Fault Tolerant</b></td>
 <td>No</td>
 <td>Yes</td>
-<td>Yes</td>
+<td>Yes*</td>
 <td>No</td>
 <td>No</td>
 </tr>
