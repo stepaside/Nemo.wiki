@@ -1,10 +1,10 @@
-Nemo is a an object-relational mapper for DTO's and POCO's. There is no base class or any special attribute that one needs to decorate their POCO's and DTO's with. However, all objects must implement `IBusinessObject` marker interface.
+Nemo is a an object-relational mapper for DTO's and POCO's. There is no base class or any special attribute that one needs to decorate their POCO's and DTO's with. However, all objects must implement `IDataEntity` marker interface.
 
 ### Declaring a data transfer object
 
 ###### <a id="class"></a>As class
 ```c#
-public class Customer : IBusinessObject
+public class Customer : IDataEntity
 {
      [PrimaryKey, MapColumn("CustomerID")]
      public string Id { get; set; }
@@ -12,11 +12,11 @@ public class Customer : IBusinessObject
      public IList<IOrder> Orders { get; set; }
 }   
 ```
-A class can be a POCO that is used with other ORM frameworks as long as it is marked as `IBusinessObject`. One can re-purpose EF or NHibernate POCO's (although NHibernate `ISet` is not supported) since mapping is convention based.
+A class can be a POCO that is used with other ORM frameworks as long as it is marked as `IDataEntity`. One can re-purpose EF or NHibernate POCO's (although NHibernate `ISet` is not supported) since mapping is convention based.
 
 ###### <a id="interface"></a>As interface
 ```c#
-public interface ICustomer : IBusinessObject
+public interface ICustomer : IDataEntity
 {
      [PrimaryKey, MapColumn("CustomerID")]
      string Id { get; set; }
@@ -60,7 +60,7 @@ A complex property is a property of the following type:
   * Developer can apply an aspect to a property of type IList&lt;T>
      * Sorted aspect - makes sure a collection is sorted; when Sorted aspect is applied a collection is manifested as SortedList&lt;T> (an implementation of IList&lt;T>)
        ```c#
-       public interface ICustomer : IBusinessObject
+       public interface ICustomer : IDataEntity
        {
            string Id { get; set; }
            ...
@@ -70,7 +70,7 @@ A complex property is a property of the following type:
        ```
      * Distinct aspect - makes sure a collection is a set of distinct values; when Distinct aspect is applied a collection is manifested as HashList&lt;T> (an implementation of IList&lt;T>)
        ```c#
-       public interface ICustomer : IBusinessObject
+       public interface ICustomer : IDataEntity
        {
            string Id { get; set; }
            ...
@@ -91,7 +91,7 @@ Sometimes a type would not match either. In this case there is a multitude of ty
 
 Mapping to a complex property is a bit more complicated. Take a look at the above-mentioned `ICustomer` interface. It declares a property Orders of type `IList<IOrder>`. Normally SQL query would not return a list of orders as a part of a customer row. Instead a query would produce two result sets: one with customer rows and another with order rows. A definition of a relation is missing to put customers and orders together. In order to resolve this a developer would define a "foreign key" on `IOrder` which links orders and customers. One has to use a combination of `PrimaryKeyAttribute` and `ReferencesAttribute` attributes to accomplish that. As one can see in the previous secionts, `ICustomer` utilizes `PrimaryKeyAttribute` attribute. And here is how a developer would define a "foreign key" on `IOrder`:
 ```c#
-public interface IOrder : IBusinessObject
+public interface IOrder : IDataEntity
 {
     int OrderId { get; set; }
     [References(typeof(ICustomer)]
@@ -105,7 +105,7 @@ After setting up a relation, a developer can [eager load](https://github.com/ste
 
 All examples use attributes to define object mapping meta-data. However, one can follow persistence ignorance pattern if desired. All is needed is to define mapping class which inherits from `EntityMap<T>` class. Here is a sample class definition:
 ```c#
-public class Customer : IBusinessObject
+public class Customer : IDataEntity
 {
     public string Id { get; set; }
     public string Name { get; set; }
