@@ -5,7 +5,7 @@
 
 ### Binding and mapping with legacy object
 ```c#
-public interface IPerson : IBusinessObject
+public interface IPerson : IDataEntity
 {
      [MapProperty("person_id")]
      int Id { get; set; }
@@ -41,7 +41,7 @@ Debug.Assert(mapped_legacy.Name == person_legacy.Name);
 
 ### Binding and mapping with anonymous object
 ```c#
-public interface IPersonReadOnly : IBusinessObject
+public interface IPersonReadOnly : IDataEntity
 {
      [MapProperty("person_id")]
      int Id { get; }
