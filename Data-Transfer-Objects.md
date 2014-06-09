@@ -59,7 +59,8 @@ A complex property is a property of the following type:
   * It facilitates a more robust implementation of immutability when calling `AsReadOnly<T>()` extension method
   * Developer can apply an aspect to a property of type IList&lt;T>
      * Sorted aspect - makes sure a collection is sorted; when Sorted aspect is applied a collection is manifested as SortedList&lt;T> (an implementation of IList&lt;T>)
-       ```c#
+
+     ```c#
        public interface ICustomer : IDataEntity
        {
            string Id { get; set; }
@@ -67,9 +68,10 @@ A complex property is a property of the following type:
            [Sorted(ComparerType = typeof(IOrderComparer)]
            IList<IOrder> Orders { get; set; }
        }
-       ```
+     ```
      * Distinct aspect - makes sure a collection is a set of distinct values; when Distinct aspect is applied a collection is manifested as HashList&lt;T> (an implementation of IList&lt;T>)
-       ```c#
+
+     ```c#
        public interface ICustomer : IDataEntity
        {
            string Id { get; set; }
@@ -77,7 +79,8 @@ A complex property is a property of the following type:
            [Distinct(EqualityComparerType = typeof(IOrderEqualityComparer)]
            IList<IOrder> Orders { get; set; }
        }
-       ```
+     ```
+
      * Distinct and Sorted can be combined; however when both aspects are applied a collection is manifested as a SortedList&lt;T>
      * When aspects are applied to a property which is NOT an IList&lt;T>, they are simply ignored
      * **Note:** IList&lt;T> with aspects is slower to deserialize
