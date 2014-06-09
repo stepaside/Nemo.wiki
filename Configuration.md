@@ -27,7 +27,7 @@ ObjectFactory.Configure()
      // L1CacheRepresentation.LazyList - cache as much data as necessary
      // L1CacheRepresentation.List - cache all data returned
      // L1CacheRepresentation.None - turn off L1 cache by default
-     .DefaultL1CacheRepresentation(L1CacheRepresentation.LazyList)
+     .SetDefaultL1CacheRepresentation(L1CacheRepresentation.LazyList)
 
      // specifies stored procedure naming convention
      .SetDefaultOperationNamingConvention(OperationNamingConvention.PrefixTypeName_Operation)
