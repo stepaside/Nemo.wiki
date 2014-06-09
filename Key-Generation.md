@@ -4,7 +4,7 @@ Nemo provides two key generation mechanisms. Both of them are applied declarativ
 
 `Generate.NativeAttribute` defers key generation to an underlying storage. All CUD operations in Nemo are convention based stored procedures. Hence, properties with such an attribute produce output parameters when `ObjectFactory.Insert` is called. Nemo applies values of output parameters to pertinent properties as soon as an operation completes. Calling `GenerateKey()` extension method will not fill in the values of properties decorated with `Generate.NativeAttribute`.
 ```c#
-public interface IOrder : IBusinessObject
+public interface IOrder : IDataEntity
 {
     [PrimaryKey, Generate.Native]
     int OrderId { get; set; }
@@ -16,7 +16,7 @@ public interface IOrder : IBusinessObject
 * `GuidGenerator`
 * `UniqueNegativeNumberGenerator`
 ```c#
-public interface IOrder : IBusinessObject
+public interface IOrder : IDataEntity
 {
     [PrimaryKey, Generate.Using(typeof(UniqueNegativeNumberGenerator))]
     int OrderId { get; set; }
