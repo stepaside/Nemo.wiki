@@ -3,7 +3,7 @@
 All samples assume the following entity definition:
 
    ```c#
-   public interface ICustomer : IBusinessObject
+   public interface ICustomer : IDataEntity
    {
        [PrimaryKey, MapColumn("CustomerID")]
        string Id { get; set; }
@@ -11,7 +11,7 @@ All samples assume the following entity definition:
        IList<IOrder> Orders { get; set; }
    }
 
-   public interface IOrder : IBusinessObject
+   public interface IOrder : IDataEntity
    {
        int OrderId { get; set; }
        [References(typeof(ICustomer))]
