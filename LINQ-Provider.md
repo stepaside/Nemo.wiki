@@ -5,7 +5,8 @@ Nemo implements IQueryable<> with limited support LINQ support: `where`, `order 
 ```c#
 var query = from c in new NemoQueryable<Customer>()
                 where c.Country == "USA"
-                order by c.CustomerID descending;
+                order by c.CustomerID descending
+                select c;
 var customers = query.Skip(10).Take(20);
 customers.ToList(); // Executes the query here
 ```
