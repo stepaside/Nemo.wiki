@@ -7,5 +7,5 @@ var query = from c in new NemoQueryable<Customer>()
                 where c.Country == "USA"
                 order by c.CustomerID descending;
 var customers = query.Skip(10).Take(20);
-customers.ToList() // Executes the query here
+customers.ToList(); // Executes the query here
 ```
