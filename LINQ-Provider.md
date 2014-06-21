@@ -1,6 +1,8 @@
 Nemo implements IQueryable<> with limited support LINQ support: `where`, `order by` as well as Skip and Take extension methods (for pagination). The implementation is considered experimental and is under current development.
 
-**Note:** grouping, joins, aggregate functions are not supported, custom projections are not currently supported
+The purpose of the `NemoQueryable<>` was to introduce `IQueryable<>` equivalent for `ObjectFactory.Select<>` method.
+
+**Note:** grouping, joins, aggregate functions, custom projections as well as ordering by anything other than column name are not currently supported.
 
 ```c#
 var query = from c in new NemoQueryable<Customer>()
@@ -8,5 +10,10 @@ var query = from c in new NemoQueryable<Customer>()
             order by c.CustomerID descending
             select c;
 var customers = query.Skip(10).Take(20);
-customers.ToList(); // Executes the query here
+
+// Executes the query here
+foreach(var customer in customers)
+{
+  // Do something here
+} 
 ```
