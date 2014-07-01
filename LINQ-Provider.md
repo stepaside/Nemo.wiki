@@ -23,7 +23,8 @@ foreach(var customer in customers)
 Underneath `NemoQueryable<>` uses `ObjectFactory.Select` method to generate required SQL. A developer may choose to invoke `Select` method directly.
 
 ```c#
-var customers = ObjectFactory.Select<Customer>(c => c.Country == "USA", page: 3, pageSize: 10);
+var customers = ObjectFactory
+                .Select<Customer>(c => c.Country == "USA", page: 3, pageSize: 10);
 ```
 
 ### Include Methods
