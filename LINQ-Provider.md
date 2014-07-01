@@ -32,19 +32,9 @@ var customers = ObjectFactory
 After making a call to `Select` one can chain `Include` methods in order to eagerly load navigational properties.
 
 ```c#
-var customers_with_orders_1 = 
+var customers_with_orders = 
     ObjectFactory
     .Select<Customer>(c => c.Country == "USA", page: 3, pageSize: 
     .Include<Customer, Order, OrderDetail>((c, o) => c.Id == o.CustomerId, 
                                            (o, d) => o.Id == d.OrderId);
 ```
-
-The above-mentioned result can be obtained using two includes instead of one:
-
-```c#
-var customers_with_orders_2 = 
-    ObjectFactory
-    .Select<Customer>(c => c.Country == "USA", page: 3, pageSize: 10)
-    .Include<Customer, Order>((c, o) => c.Id == o.CustomerId)
-    .Include<Order, OrderDetail>((o, d) => o.Id == d.OrderId);
-``` 
