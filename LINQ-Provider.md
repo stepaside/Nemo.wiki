@@ -33,8 +33,10 @@ After making a call to `Select` one can chain `Include` methods in order to eage
 
 ```c#
 var customers_with_orders_1 = ObjectFactory
-                           .Select<Customer>(c => c.Country == "USA", page: 3, pageSize: 10)
-                           .Include<Customer, Order, OrderDetail>((c, o) => c.Id == o.CustomerId, (o, d) => o.Id == d.OrderId);
+                           .Select<Customer>(
+                                 c => c.Country == "USA", page: 3, pageSize: 10)
+                           .Include<Customer, Order, OrderDetail>(
+                                 (c, o) => c.Id == o.CustomerId, (o, d) => o.Id == d.OrderId);
 ```
 
 The above-mentioned result can be obtained using two includes instead of one:
