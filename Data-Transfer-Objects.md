@@ -52,7 +52,7 @@ Simple properties can be natively mapped from an underlying data object. A simpl
 * XmlReader (requires an `XmlReaderTypeConverter`)
 
 A complex property is a property of the following type:
-* Any DTO (a class or interface marked with `IBusinessObject`)
+* Any DTO (a class or interface marked with `IDataEntity`)
 * Any List&lt;T> of DTO's
 * Any IList&lt;T> of DTO's
   * It is a more flexible way to define collections within DTO's
