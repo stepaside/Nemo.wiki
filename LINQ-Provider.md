@@ -34,7 +34,7 @@ After making a call to `Select` one can chain `Include` methods in order to eage
 ```c#
 var customers_with_orders = 
     ObjectFactory
-    .Select<Customer>(c => c.Country == "USA", page: 3, pageSize: 
+    .Select<Customer>(c => c.Country == "USA", page: 3, pageSize: 10)
     .Include<Customer, Order, OrderDetail>((c, o) => c.Id == o.CustomerId, 
                                            (o, d) => o.Id == d.OrderId);
 ```
