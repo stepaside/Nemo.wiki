@@ -1,4 +1,4 @@
-Nemo implements IQueryable<> with limited support LINQ support: `where`, `order by` as well as Skip and Take extension methods (for pagination). The implementation is considered experimental and is under current development.
+Nemo implements IQueryable<> with limited support LINQ support: `where`, `order by` as well as Skip, Take, First and FirstOrDefault extension methods.
 
 The purpose of the `NemoQueryable<>` was to introduce `IQueryable<>` equivalent for `ObjectFactory.Select<>` method.
 
