@@ -13,7 +13,7 @@ ConfigurationFactory.Configure()
 
 ```c#
 [Table("Customers")]
-public class Customer : IDataEntity
+public class Customer
 {
      [MapColumn("CustomerID"), PrimaryKey]
      public string Id { get; set; }
@@ -23,7 +23,7 @@ public class Customer : IDataEntity
 }
 
 [Table("Orders")]
-public class Order : IDataEntity
+public class Order
 {
      [MapColumn("OrderID"), PrimaryKey]
      public int Id { get; set; }
