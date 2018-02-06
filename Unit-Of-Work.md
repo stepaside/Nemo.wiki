@@ -28,4 +28,4 @@ using (ObjectScope.New(customer, autoCommit: false))
 
 **Note:** `ObjectScope` implementation uses `DialectProvider` when generating merge script. 
 Thus unit of work pattern is supported only for databases with `DialectProvider` implementations.
-As of now `DialectProvider` implementations distributed with Nemo are SQL Server (both pre and post SQL Server 2005), MySQL and SQLite.    
+As of now `DialectProvider` implementations distributed with Nemo are SQL Server (both pre and post SQL Server 2005), MySQL, SQLite, Oracle and PostgreSQL.    
