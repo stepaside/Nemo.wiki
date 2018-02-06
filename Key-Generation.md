@@ -4,10 +4,10 @@ Nemo provides two key generation mechanisms. Both of them are applied declarativ
 
 `Generate.NativeAttribute` defers key generation to an underlying storage. All CUD operations in Nemo are convention based stored procedures. Hence, properties with such an attribute produce output parameters when `ObjectFactory.Insert` is called. Nemo applies values of output parameters to pertinent properties as soon as an operation completes. Calling `GenerateKey()` extension method will not fill in the values of properties decorated with `Generate.NativeAttribute`.
 ```c#
-public interface IOrder : IDataEntity
+public class Order 
 {
     [PrimaryKey, Generate.Native]
-    int OrderId { get; set; }
+    public int OrderId { get; set; }
     ...
 }
 ```
@@ -16,10 +16,10 @@ public interface IOrder : IDataEntity
 * `GuidGenerator`
 * `UniqueNegativeNumberGenerator`
 ```c#
-public interface IOrder : IDataEntity
+public class Order
 {
     [PrimaryKey, Generate.Using(typeof(UniqueNegativeNumberGenerator))]
-    int OrderId { get; set; }
+    public int OrderId { get; set; }
     ...
 }
 ```
@@ -27,7 +27,7 @@ public interface IOrder : IDataEntity
 Any time `Insert()` (or `Save()`) extension method is invoked, Nemo calls `GenerateKey()` automatically ( provided that no key has been generated so far).
 ```c#
 // Assuming UniqueNegativeNumberGenerator is used
-var order = ObjectFactory.Create<IOrder>();
+var order = new Order();
 // Set all property values except for OrderId
 Debug.Assert(order.OrderId == 0); // OrderId has not been set yet
 order.Insert();
@@ -37,7 +37,7 @@ Debug.Assert(order.OrderId < 0); // OrderId should be set during the insert
 Once `GenerateKey()` extension method is invoked manually, it will not be invoked during the insert anymore.
 ```c#
 // Assuming UniqueNegativeNumberGenerator is used
-var order = ObjectFactory.Create<IOrder>();
+var order = new Order();
 // Set all property values except for OrderId
 Debug.Assert(order.OrderId == 0); // OrderId has not been set yet
 order.GenerateKey();
