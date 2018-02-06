@@ -24,10 +24,10 @@ ObjectFactory.Configure()
      .SetDefaultMaterializationMode(MaterializationMode.Partial)
 
      // specifies default L1 cache implementation
-     // L1CacheRepresentation.LazyList - cache as much data as necessary
-     // L1CacheRepresentation.List - cache all data returned
-     // L1CacheRepresentation.None - turn off L1 cache by default
-     .SetDefaultL1CacheRepresentation(L1CacheRepresentation.LazyList)
+     // CacheRepresentation.LazyList - cache as much data as necessary
+     // CacheRepresentation.List - cache all data returned
+     // CacheRepresentation.None - turn off L1 cache by default
+     .SetDefaultCacheRepresentation(CacheRepresentation.LazyList)
 
      // specifies stored procedure naming convention
      .SetDefaultOperationNamingConvention(OperationNamingConvention.PrefixTypeName_Operation)
