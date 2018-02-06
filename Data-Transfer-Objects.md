@@ -108,7 +108,7 @@ After setting up a relation, a developer can [eager load](https://github.com/ste
 
 All examples use attributes to define object mapping meta-data. However, one can follow persistence ignorance pattern if desired. All is needed is to define mapping class which inherits from `EntityMap<T>` class. Here is a sample class definition:
 ```c#
-public class Customer : IDataEntity
+public class Customer
 {
     public string Id { get; set; }
     public string Name { get; set; }
