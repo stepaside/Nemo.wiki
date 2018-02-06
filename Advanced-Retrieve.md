@@ -52,8 +52,8 @@ Besides mapping to a single result query, it is possible to map to multi-result 
                                                 mode: FetchMode.Lazy);
    var lazy_customer = retrieve_customer_with_orders_lazy.FirstOrDefault(); 
    // The following will also work
-   // var lazy_customer = ((IMultiResult)retrieve_customer_with_orders_lazy).Retrieve<ICustomer>().FirsOrDefault();
-   var lazy_orders = ((IMultiResult)retrieve_customer_with_orders_lazy).Retrieve<IOrder>();
+   // var lazy_customer = ((IMultiResult)retrieve_customer_with_orders_lazy).Retrieve<Customer>().FirsOrDefault();
+   var lazy_orders = ((IMultiResult)retrieve_customer_with_orders_lazy).Retrieve<Order>();
    // Notice that lazy_customer.Order is not loaded with orders; 
    // at this point it is up to a developer to link customers with relevant orders 
    lazy_customer.Orders = lazy_orders.ToList();
@@ -73,7 +73,7 @@ var retrieve_orders_with_customer = ObjectFactory.Retrieve<Order, Customer>(
                                      map: (o, c) => { o.Customer = c; return o; });
 ```
 
-It is also possible to use ICustomer as root DTO type; however mapping becomes more complicated. If a mapping delegate produces null, Nemo does not propagate to the consumer. This fact can be used to construct a more sophisticated mapping delegate to "normalize" the result-set.
+It is also possible to use Customer as root DTO type; however mapping becomes more complicated. If a mapping delegate produces null, Nemo does not propagate to the consumer. This fact can be used to construct a more sophisticated mapping delegate to "normalize" the result-set.
 
 Here is the sample mapper code:
 ```c#
@@ -82,7 +82,7 @@ public class CustomerOrderMapper
     private Customer _current;
     private ObjectEqualityComparer<Customer> _comparer = new ObjectEqualityComparer<Customer>();
     
-    public ICustomer Map(ICustomer c, IOrder o)
+    public Customer Map(Customer c, Order o)
     {
         // Terminating call.  Since we can return null from this function
         // we need to be ready for Nemo to callback later with null
