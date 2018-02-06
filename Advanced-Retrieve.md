@@ -3,20 +3,20 @@
 All samples assume the following entity definition:
 
    ```c#
-   public interface ICustomer : IDataEntity
+   public class Customer 
    {
        [PrimaryKey, MapColumn("CustomerID")]
-       string Id { get; set; }
-       string CompanyName { get; set; }
-       IList<IOrder> Orders { get; set; }
+       public string Id { get; set; }
+       public string CompanyName { get; set; }
+       public List<Order> Orders { get; set; }
    }
 
-   public interface IOrder : IDataEntity
+   public interface Order 
    {
-       int OrderId { get; set; }
-       [References(typeof(ICustomer))]
-       string CustomerId { get; set; }
-       string ShipPostalCode { get; set; }
+       public int OrderId { get; set; }
+       [References(typeof(Customer))]
+       public string CustomerId { get; set; }
+       public string ShipPostalCode { get; set; }
    }
    ```
 
@@ -27,7 +27,7 @@ Besides mapping to a single result query, it is possible to map to multi-result 
    
    ```c#
    // Retrieve customers with orders as object graph
-   var retrieve_customer_with_orders_graph = ObjectFactory.Retrieve<ICustomer, IOrder>(
+   var retrieve_customer_with_orders_graph = ObjectFactory.Retrieve<Customer, Order>(
                                                 sql: @"select * from Customers where CustomerID = @CustomerID; 
                                                       select * from Orders where CustomerID = @CustomerID",
                                                 parameters: new ParamList { CustomerId => "ALFKI" },
@@ -45,7 +45,7 @@ Besides mapping to a single result query, it is possible to map to multi-result 
    // Retrieve customers with orders as multi-result
    // Note: IMultiResult implements IEnumerable<T> where T is the first type parameter
    // specified in ObjectFactory.Retrieve
-   var retrieve_customer_with_orders_lazy = ObjectFactory.Retrieve<ICustomer, IOrder>(
+   var retrieve_customer_with_orders_lazy = ObjectFactory.Retrieve<Customer, Order>(
                                                 sql: @"select * from Customers where CustomerID = @CustomerID;
                                                        select * from Orders where CustomerID = @CustomerID",
                                                 parameters: new ParamList { CustomerId => "ALFKI" },
@@ -65,7 +65,7 @@ Sometimes a query with joins returns a result-set where a single row may contain
 
 ```c#
 // Retrieve orders with customer as a single row mapping
-var retrieve_orders_with_customer = ObjectFactory.Retrieve<IOrder, ICustomer>(
+var retrieve_orders_with_customer = ObjectFactory.Retrieve<Order, Customer>(
                                      sql: @"select c.CustomerID, c.CompanyName, o.OrderID, o.ShipPostalCode 
                                             from Customers c left join Orders o on o.CustomerID = c.CustomerID 
                                             where c.CustomerID = @CustomerID",
@@ -79,8 +79,8 @@ Here is the sample mapper code:
 ```c#
 public class CustomerOrderMapper
 {
-    private ICustomer _current;
-    private ObjectEqualityComparer<ICustomer> _comparer = new ObjectEqualityComparer<ICustomer>();
+    private Customer _current;
+    private ObjectEqualityComparer<Customer> _comparer = new ObjectEqualityComparer<Customer>();
     
     public ICustomer Map(ICustomer c, IOrder o)
     {
@@ -116,7 +116,7 @@ Now we can use the mapper when we call ObjectFactory.Retrieve method.
 
 ```c#
 // Retrieve customers with orders as a single row mapping
-var retrieve_customer_with_orders = ObjectFactory.Retrieve<ICustomer, IOrder>(
+var retrieve_customer_with_orders = ObjectFactory.Retrieve<Customer, Order>(
                                      sql: @"select c.CustomerID, c.CompanyName, o.OrderID, o.ShipPostalCode 
                                             from Customers c left join Orders o on o.CustomerID = c.CustomerID 
                                             where c.CustomerID = @CustomerID",
