@@ -4,7 +4,7 @@ Nemo is a an object-relational mapper for DTO's and POCO's. There is no base cla
 
 ###### <a id="class"></a>As class
 ```c#
-public class Customer : IDataEntity
+public class Customer
 {
      [PrimaryKey, MapColumn("CustomerID")]
      public string Id { get; set; }
@@ -12,7 +12,7 @@ public class Customer : IDataEntity
      public IList<IOrder> Orders { get; set; }
 }   
 ```
-A class can be a POCO that is used with other ORM frameworks as long as it is marked as `IDataEntity`. One can re-purpose EF or NHibernate POCO's (although NHibernate `ISet` is not supported) since mapping is convention based.
+A class can be any POCO even the one used with other ORM frameworks. One can re-purpose EF or NHibernate POCO's (although NHibernate `ISet` is not supported) since mapping is convention based.
 
 ###### <a id="interface"></a>As interface
 ```c#
@@ -52,7 +52,7 @@ Simple properties can be natively mapped from an underlying data object. A simpl
 * XmlReader (requires an `XmlReaderTypeConverter`)
 
 A complex property is a property of the following type:
-* Any DTO (a class or interface marked with `IDataEntity`)
+* Any DTO (any class or an interface marked with `IDataEntity`)
 * Any List&lt;T> of DTO's
 * Any IList&lt;T> of DTO's
   * It is a more flexible way to define collections within DTO's
