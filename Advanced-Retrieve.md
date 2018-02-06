@@ -11,7 +11,7 @@ All samples assume the following entity definition:
        public List<Order> Orders { get; set; }
    }
 
-   public interface Order 
+   public class Order 
    {
        public int OrderId { get; set; }
        [References(typeof(Customer))]
