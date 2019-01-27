@@ -14,6 +14,7 @@ public class Order
 
 `Generate.UsingAttribute` uses an implementation of `IIdGenerator` interface. Nemo is shipped with two default implementations of the interface:
 * `GuidGenerator`
+* `CombGuidGenerator`
 * `UniqueNegativeNumberGenerator`
 * `HiLoGenerator`
 ```c#
