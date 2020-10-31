@@ -30,7 +30,8 @@ Besides mapping to a single result query, it is possible to map to multi-result 
    var retrieve_customer_with_orders_graph = ((IMultiResult)ObjectFactory.Retrieve<Customer, Order>(
                                                 sql: @"select * from Customers where CustomerID = @CustomerID; 
                                                       select * from Orders where CustomerID = @CustomerID",
-                                                parameters: new ParamList { CustomerId => "ALFKI" })).Aggregate<Customer>();
+                                                parameters: new ParamList { CustomerId => "ALFKI" }))
+                                             .Aggregate<Customer>();
    var customer = retrieve_customer_with_orders_graph.First();
    // Notice that customer.Orders is loaded with relevant Order instances
    ```
