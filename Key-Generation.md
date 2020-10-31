@@ -12,11 +12,14 @@ public class Order
 }
 ```
 
-`Generate.UsingAttribute` uses an implementation of `IIdGenerator` interface. Nemo is shipped with two default implementations of the interface:
+`Generate.UsingAttribute` uses an implementation of `IIdGenerator` interface. Nemo is shipped with default implementations of the interface:
 * `GuidGenerator`
 * `CombGuidGenerator`
 * `UniqueNegativeNumberGenerator`
-* `HiLoGenerator`
+* `HiLoGenerator` 
+
+**Note:** `HiLoGenerator` option requires a valid connection string and a presence of a special table (can be defined via Nemo configuration) that will be created if not present
+
 ```c#
 public class Order
 {
