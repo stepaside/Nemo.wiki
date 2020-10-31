@@ -35,7 +35,7 @@ Besides mapping to a single result query, it is possible to map to multi-result 
    // Notice that customer.Orders is loaded with relevant Order instances
    ```
   
-   **Note:** In order for eager load to work with multiple DTO types, a developer needs to setup reference relations similar to defining a foreign key
+   **Note:** In order for eager load to work with multiple DTO types, a developer needs to setup reference relations similar to defining a foreign key. There is also an alternative way to eager load objects using `ObjectFactory.Select` method that can be found [here](https://github.com/stepaside/Nemo/wiki/LINQ-Provider#include-methods).
 
  * Lazy loading is supported by consuming a stream of data as `IMultiResult` interface.
    Client's code is responsible for consuming the data and constructing an object graph from the stream.
