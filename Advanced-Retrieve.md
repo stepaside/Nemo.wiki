@@ -20,26 +20,26 @@ All samples assume the following entity definition:
    }
    ```
 
-Besides mapping to a single result query, it is possible to map to multi-result query. However, this can be done eagerly or lazily by specifying an appropriate FetchMode value.
+Besides mapping to a single result query, it is possible to map to multi-result query.
 
- * <a id="eager"></a>FetchMode.Eager - forces to load all the data from the data source; 
-   this option is the most appropriate for producing an object graph
+ * <a id="eager"></a>Here is an example of eager load, which is the most appropriate for producing an object graph. 
+   `Aggregate` extension method requires a developer to specify aggregate root type.
    
    ```c#
    // Retrieve customers with orders as object graph
-   var retrieve_customer_with_orders_graph = ObjectFactory.Retrieve<Customer, Order>(
+   var retrieve_customer_with_orders_graph = ((IMultiResult)ObjectFactory.Retrieve<Customer, Order>(
                                                 sql: @"select * from Customers where CustomerID = @CustomerID; 
                                                       select * from Orders where CustomerID = @CustomerID",
-                                                parameters: new ParamList { CustomerId => "ALFKI" },
-                                                mode: FetchMode.Eager);
+                                                parameters: new ParamList { CustomerId => "ALFKI" })).Aggregate<Customer>();
    var customer = retrieve_customer_with_orders_graph.First();
-   // Notice that customer.Orders is loaded with relevant IOrder instances
+   // Notice that customer.Orders is loaded with relevant Order instances
    ```
   
    **Note:** In order for eager load to work with multiple DTO types, a developer needs to setup reference relations similar to defining a foreign key
 
- * FetchMode.Lazy - provides a stream of data as `IMultiResult` interface;
-   client's code is responsible for consuming the data from the stream
+ * Lazy loading is supported by consuming a stream of data as `IMultiResult` interface.
+   Client's code is responsible for consuming the data and constructing an object graph from the stream.
+   It is also possible to skip over results by retrieving the type a developer is interested in; however there is no way of backtracking since `IMultiResult` is forward only.
 
    ```c#
    // Retrieve customers with orders as multi-result
@@ -48,8 +48,7 @@ Besides mapping to a single result query, it is possible to map to multi-result 
    var retrieve_customer_with_orders_lazy = ObjectFactory.Retrieve<Customer, Order>(
                                                 sql: @"select * from Customers where CustomerID = @CustomerID;
                                                        select * from Orders where CustomerID = @CustomerID",
-                                                parameters: new ParamList { CustomerId => "ALFKI" },
-                                                mode: FetchMode.Lazy);
+                                                parameters: new ParamList { CustomerId => "ALFKI" });
    var lazy_customer = retrieve_customer_with_orders_lazy.FirstOrDefault(); 
    // The following will also work
    // var lazy_customer = ((IMultiResult)retrieve_customer_with_orders_lazy).Retrieve<Customer>().FirsOrDefault();
@@ -61,7 +60,7 @@ Besides mapping to a single result query, it is possible to map to multi-result 
 
 ### Mapping single row to multiple types
 
-Sometimes a query with joins returns a result-set where a single row may contain data for more than one DTO. Thus a single result-set may contain whole object graph. These scenarios can be handled by providing a mapping delegate to ObjectFactory.Retrieve method. A mapping delegate is responsible for assembling related objects in the object graph. It is important to remember that the first type parameter in ObjectFactory.Retrieve is also a root DTO type.
+Sometimes a query with joins returns a result-set where a single row may contain data for more than one DTO. Thus a single result-set may contain whole object graph. These scenarios can be handled by providing a mapping delegate to `ObjectFactory.Retrieve` method. A mapping delegate is responsible for assembling related objects in the object graph. It is important to remember that the first type parameter in `ObjectFactory.Retrieve` is also a root DTO type.
 
 ```c#
 // Retrieve orders with customer as a single row mapping
@@ -73,9 +72,9 @@ var retrieve_orders_with_customer = ObjectFactory.Retrieve<Order, Customer>(
                                      map: (o, c) => { o.Customer = c; return o; });
 ```
 
-It is also possible to use Customer as root DTO type; however mapping becomes more complicated. If a mapping delegate produces null, Nemo does not propagate to the consumer. This fact can be used to construct a more sophisticated mapping delegate to "normalize" the result-set.
+It is also possible to use Customer as aggregate root type; however mapping becomes more complicated. If a mapping delegate produces null, Nemo does not propagate to the consumer. This fact can be used to construct a more sophisticated mapping delegate to "normalize" the result-set.
 
-Here is the sample mapper code:
+Here is the sample mapper code, however there is also a built-in mapper `DefaultAggregatePropertyMapper` that can achieve very similar result:
 ```c#
 public class CustomerOrderMapper
 {
@@ -121,5 +120,5 @@ var retrieve_customer_with_orders = ObjectFactory.Retrieve<Customer, Order>(
                                             from Customers c left join Orders o on o.CustomerID = c.CustomerID 
                                             where c.CustomerID = @CustomerID",
                                      parameters: new ParamList { CustomerId => "ALFKI" },
-                                     map: new CustomerOrderMapper().Map);
+                                     map: new DefaultAggregatePropertyMapper<Customer, Order>().Map);
 ```
