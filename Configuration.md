@@ -12,12 +12,7 @@ ObjectFactory.Configure()
      // ChangeTrackingMode.Debug - same as Automatic except the merge script is not applied 
      //                            to the underlying storage, but sent to the output window
      .SetDefaultChangeTrackingMode(ChangeTrackingMode.Debug) 
-          
-     // specifies default fetch mode used by retrieve implementation
-     // FetchMode.Lazy - use DataReader to retrieve ADO.NET results
-     // FetchMode.Eager - use DataTable (or DataSet) to retrieve ADO.NET results
-     .SetDefaultFetchMode(FetchMode.Lazy)
-
+     
      // specifies default materialization mode used by retrieve implementation
      // MaterializationMode.Partial - is a version tolerant materialization using dynamic proxy
      // Materialization.Exact - is a strict, not version tolerant materialization using dynamic method for mapping
@@ -38,8 +33,9 @@ ObjectFactory.Configure()
      // Retrieve will execute spDTO_Customer_RetrieveByCountry stored procedure
      .SetOperationPrefix("spDTO_")
 
-     // this is self-explanatory
-     .SetLogging(false)
+     // specifies log provider implementation; log provider must implement ILogProvider interface;
+     // when log provider is specified all internal traces and exceptions will be captured
+     .SetLogProvider((ILogProvider)logProvider)
 
      // specifies default serialization mode used by Nemo binary serializer
      // SerializationMode.Compact               - serialized data does not include property names; 
@@ -76,5 +72,9 @@ ObjectFactory.Configure()
      
      // specifies execution context implementation; execution context must implement IExecutionContext interface;
      // by default execution context is set to DefaultExecutionContext provided by Nemo
-     .SetExecutionContext((IExecutionContext)executionContext);
+     .SetExecutionContext((IExecutionContext)executionContext)
+
+     // this option is valid only for applications that target .Net Core and provides an ability to inject IConfigurationRoot configuration
+     // thus providing a way to retrieve connection strings information
+     .SetSystemConfiguration((IConfigurationRoot)systemConfiguration);
 ```
