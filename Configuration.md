@@ -74,6 +74,10 @@ ObjectFactory.Configure()
      // by default execution context is set to DefaultExecutionContext provided by Nemo
      .SetExecutionContext((IExecutionContext)executionContext)
 
+     // allows to enable/disable automatic type coercion; when enabled nullable and string properties are auto converted from DBNull
+     // by default this option is disabled thus requiring explicit mapping for nullable and string properties
+     .SetAutoTypeCoercion(true)
+
      // this option is valid only for applications that target .Net Core and provides an ability to inject IConfigurationRoot configuration
      // thus providing a way to retrieve connection strings information
      .SetSystemConfiguration((IConfigurationRoot)systemConfiguration);
