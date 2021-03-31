@@ -2,7 +2,7 @@ Sometimes a developer is posed with a problem of data type mismatch between a .N
 
 A developer can provide custom conversion by implementing ```ITypeConverter<TFrom, TTo>``` interface or by chaining multiple conversions using ```CompositeConverter```. 
 
-Here are basic example on how to utilize type converters using annotations. Another way to set a converter is to use ```EntityMap<T>``` and ```WithTransform``` method to provide an appropriate type converter. See more [here](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects#persistence-ignorance).
+Here are basic examples on how to utilize type converters using annotations. Another way to set a converter is to use ```EntityMap<T>``` and ```WithTransform``` method to provide an appropriate type converter. See more [here](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects#persistence-ignorance).
 
 ```c#
 public class Order 
