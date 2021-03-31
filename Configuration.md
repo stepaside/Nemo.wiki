@@ -25,6 +25,7 @@ ObjectFactory.Configure()
      .SetDefaultCacheRepresentation(CacheRepresentation.LazyList)
 
      // specifies stored procedure naming convention
+     // Default is OperationNamingConvention.Operation
      .SetDefaultOperationNamingConvention(OperationNamingConvention.PrefixTypeName_Operation)
           
      // specifies standard stored procedure prefix;
@@ -47,7 +48,7 @@ ObjectFactory.Configure()
      //                                           order it appears in the class/interface declaration; 
      //                                           properties marked with DoNotSerialize attribute are 
      //                                           skipped
-     // SerializationMode.SerializeAll          - ignore DoNotSerialize  attribute during serialization
+     // SerializationMode.SerializeAll          - ignore DoNotSerialize attribute during serialization
      // SerializationMode.IncludePropertyNames  - include property names in serialized data; this mode 
      //                                           provides version tolerant deserialization given that 
      //                                           properties are added to the class/interface declaration
