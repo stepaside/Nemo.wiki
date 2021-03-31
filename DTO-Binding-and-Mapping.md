@@ -28,7 +28,7 @@ var person_legacy = new PersonLegacy
       DateOfBirth = new DateTime(1980, 1, 10) 
 };
 
-var bound_legacy = ObjectFactory.Bind<PersonLegacy, IPerson>(person_legacy);
+var bound_legacy = ObjectFactory.Bind<IPerson>(person_legacy);
 bound_legacy.Name = "John Doe Sr.";
 // This is valid since bound_legacy is a wrapper around person_legacy
 Debug.Assert(bound_legacy.Name == person_legacy.Name);
