@@ -1,7 +1,7 @@
 ### Overview
  * Maps ADO.NET results to specified DTO's
- * Executes direct SQL statements passed as _sql_ parameter
- * Otherwise executes a stored procedure based on the configurable naming convention 
+ * Executes direct SQL statements when a **_sql_** parameter is passed
+ * Otherwise executes a stored procedure based on the configurable naming convention and optional **_operation_** parameter value
 
 ### Simple retrieve with dynamic parameters
 Dynamic parameters are defined as a list of lambda expressions.
