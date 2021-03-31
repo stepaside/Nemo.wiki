@@ -18,7 +18,7 @@ var retrieve_customer = ObjectFactory.Retrieve<Customer>(parameters: new[] { new
 ```
 ### Simple retrieve with dynamic parameters and custom operation name
 ```c#
-// By default executes Customer_RetrieveByCountry stored procedure
+// By default executes RetrieveByCountry stored procedure
 var retrieve_customers_by_country = ObjectFactory.Retrieve<Customer>(operation: "RetrieveByCountry", 
                                                              parameters: new ParamList { Country => "USA" });
 ```
