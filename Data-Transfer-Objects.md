@@ -113,6 +113,7 @@ public class Customer
     public string Id { get; set; }
     public string Name { get; set; }
     public string Notes { get; set; }
+    public DateTime RegistrationDate { get; set; }
 }
 
 public class CustomerMap : EntityMap<Customer>
@@ -123,6 +124,7 @@ public class CustomerMap : EntityMap<Customer>
         Property(c => c.Id).Column("CustomerID").Parameter("CustomerID").PrimaryKey();
         Property(c => c.Name).Column("CustomerName");
         Property(c => c.Notes).Not.Persistent().Not.Serializable();
+        Property(c => c.RegistrationDate).Column("CustomerRegistrationDate").WithTransform<UtcDateTimeConverter>();
     }
 }
 ```
