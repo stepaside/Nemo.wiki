@@ -1,4 +1,8 @@
-Sometimes a developer is posed with a problem of data type mismatch between a .NET type and ADO.NET supported types (or even underlying column type). For example, a column which contains NULL will not map easily to an `int` property. That's why Nemo provides various data conversion attributes a developer can declare on a  property of a DTO in order to make mapping smoother.
+Sometimes a developer is posed with a problem of data type mismatch between a .NET type and ADO.NET supported types (or even underlying column type). For example, a column which contains NULL may not map easily to an `int` property. That's why Nemo provides various data conversion attributes a developer can declare on a  property of a DTO in order to make mapping smoother. Another way to deal with most of the type mismatch issues would be to enable ```AutoTypeCoercion``` on a given ```Nemo.Configuration.IConfiguration``` instance. However, type coercion will not work for delimited string to list conversion, XML data or UTC date/time conversion. Those will require explicit type converter declaration.
+
+A developer can provide custom conversion by implementing ```ITypeConverter<TFrom, TTo>``` interface or by chaining multiple conversions using ```CompositeConverter```. 
+
+Here are basic example on how to utilize type converters using annotations. Another way to set a converter is to use ```EntityMap<T>``` and ```WithTransform``` method to provide an appropriate type converter. See more [here](https://github.com/stepaside/Nemo/wiki/Data-Transfer-Objects#persistence-ignorance).
 
 ```c#
 public class Order 
