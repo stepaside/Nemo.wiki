@@ -39,8 +39,7 @@ public class Order
 var customer = ObjectFactory.Retrieve<Customer, Order>(
                                      sql: @"select * from Customers where CustomerID = @CustomerID; 
                                             select * from Orders where CustomerID = @CustomerID",
-                                     parameters: new ParamList { CustomerId => "ALFKI" },
-                                     mode: FetchMode.Eager).First();
+                                     parameters: new ParamList { CustomerId => "ALFKI" }).FirstOrDefault();
 ```
 
 ### Step 4: Modify Objects
