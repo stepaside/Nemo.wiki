@@ -2,7 +2,7 @@ Nemo implements IQueryable<> with limited support LINQ support: `where`, `order 
 
 The purpose of the `NemoQueryable<>` (or `NemoQueryableAsync<>)` was to introduce `IQueryable<>` equivalent for `ObjectFactory.Select<>` (or `ObjectFactory.SelectAsync<>`) method.
 
-**Note:** grouping, joins, aggregate functions, custom projections as well as ordering by anything other than column name are not currently supported.
+**Note:** grouping, joins, custom projections as well as ordering by anything other than column name are not currently supported.
 
 ```c#
 var query = from c in new NemoQueryable<Customer>()
