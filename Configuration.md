@@ -79,11 +79,12 @@ ObjectFactory.Configure()
      // by default this option is disabled thus requiring explicit mapping for nullable and string properties
      .SetAutoTypeCoercion(true)
 
-     // filters out unmatched parameters for databases that support stored procedures; 
-     // this option affects performance as Nemo has to query stored procedure meta-data prior to execution of the procedure;
+     // filters out unmatched parameters for queries and stored procedures (if stored procedures are supported); 
+     // this option affects performance as Nemo has to either parse the command statement 
+     // or query stored procedure meta-data prior to execution of the procedure;
      // stored procedure meta-data is cached per execution context as an optimization step;
      // by default this option is disabled
-     .SetIgnoreInvalidProcedureParameters(true)
+     .SetIgnoreInvalidParameters(true)
 
      // this option is valid only for applications that target .Net Core and provides an ability to inject IConfigurationRoot configuration
      // thus providing a way to retrieve connection strings information
